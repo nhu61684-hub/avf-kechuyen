@@ -1,0 +1,49 @@
+name: cck
+# Chuyện Chưa Kể – dựng 1 phần video noir (repo nhu61684-hub/avf-kechuyen, thư mục cck/).
+# Dispatch inputs {job_id, spec_json}. Kết quả: release ent-<job_id> gồm out.mp4 + qc.jpg (W73 lấy link kho).
+on:
+  workflow_dispatch:
+    inputs:
+      job_id:
+        description: "ma job (vd cck-ketrom-p1)"
+        required: true
+      spec_json:
+        description: "spec JSON (chuoi)"
+        required: true
+
+permissions:
+  contents: write
+
+concurrency:
+  group: cck-${{ github.event.inputs.job_id }}
+  cancel-in-progress: false
+
+jobs:
+  dung:
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@v4
+      - name: Cai cong cu
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg >/dev/null
+          pip install -q pillow numpy
+          mkdir -p cck/editor/fonts
+          for f in BeVietnamPro-Bold BeVietnamPro-ExtraBold BeVietnamPro-SemiBold BeVietnamPro-Black; do
+            [ -f cck/editor/fonts/$f.ttf ] || curl -sfL -o cck/editor/fonts/$f.ttf "https://raw.githubusercontent.com/google/fonts/main/ofl/bevietnampro/$f.ttf"
+          done
+          [ -f cck/editor/fonts/JetBrainsMono.ttf ] || curl -sfL -o cck/editor/fonts/JetBrainsMono.ttf "https://raw.githubusercontent.com/google/fonts/main/ofl/jetbrainsmono/JetBrainsMono%5Bwght%5D.ttf"
+      - name: Lay spec (khong in ra log)
+        run: jq -r '.inputs.spec_json' "$GITHUB_EVENT_PATH" > spec.json
+      - name: Dung video
+        env:
+          SPEC_JSON: spec.json
+        run: python3 cck/editor/noir.py
+      - name: Dua len release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          JOB: ${{ github.event.inputs.job_id }}
+        run: |
+          gh release delete "ent-$JOB" --yes --cleanup-tag 2>/dev/null || true
+          gh release create "ent-$JOB" out/out.mp4 out/qc.jpg --title "ent-$JOB" --notes "video $JOB"
