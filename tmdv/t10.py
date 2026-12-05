@@ -43,13 +43,13 @@ S = [
           cast=[K(x=300, pose='ngoi', expr='ngac'), TH(x=820, pose='giay', name='TÂN KHOA', expr='thuong')]), 'cang'),
     # --- CANH BA
     ("Ông giơ tờ giấy lên, hỏi kẻ nào đã viết bài này.",
-     dict(bg='nguc_dem', label='CANH BA', lantern=(700, 980),
-          cast=[TH(x=600, pose='giay', name='TÂN KHOA', expr='gian', talk=True, focus=True), Q(x=860, pose='cam', prop='den', s=.92)]), 'cang'),
+     dict(bg='nguc_dem', label='CANH BA', lantern=(760, 980), fg_bars=[470, 1080],
+          cast=[K(x=230, pose='ngoi', expr='ngac'), TH(x=660, pose='giay', name='TÂN KHOA', expr='gian', talk=True, focus=True), Q(x=920, pose='cam', prop='den', s=.92)]), 'cang'),
     ("Cả buồng giam im phăng phắc.",
      dict(bg='nguc_dem', cast=[TU(170, flip=True), TU(330), K(x=560, pose='ngoi', expr='so'), TU(860, flip=True)],
           cam=[[1.0, 540, 960], [1.14, 560, 1080]]), 'cang'),
     ("Tôi đứng dậy, giơ bàn tay còn đen nhọ than.",
-     dict(bg='nguc_dem', lantern=(760, 1000), cast=[K(x=460, pose='gio', expr='thuong', focus=True), TH(x=800, pose='giay', name='TÂN KHOA', expr='ngac', flip=True)]), 'cang'),
+     dict(bg='nguc_dem', lantern=(820, 1000), fg_bars=[640, 1080], cast=[K(x=400, pose='gio', expr='thuong', ink=True, focus=True), TH(x=840, pose='giay', name='TÂN KHOA', expr='ngac', flip=True)]), 'cang'),
     # --- danh tính
     ("Quan coi ngục khúm núm, gọi người ấy là quan tân khoa Lê Văn Thịnh.",
      dict(bg='nguc_dem', label='LÊ VĂN THỊNH · ĐỖ ĐẦU 1075', lantern=(820, 960),
@@ -58,21 +58,24 @@ S = [
      dict(bg='truong_thi', cast=[TH(x=330, pose='dung', name='LÊ VĂN THỊNH', expr='cuoi', focus=True),
                                   dict(id='tu', x=560, s=.6), dict(id='linh', x=640, s=.6), dict(id='tu', x=180, s=.6, flip=True)],
           card=dict(type='banner', text='KHOA THI NHO HỌC ĐẦU TIÊN · 1075', fs=30, y=566)), 'lang'),
-    ("Sách sử ghi ông quê làng Đông Cứu, nay thuộc Gia Bình, Bắc Ninh.",
-     dict(bg='nguc', cast=[],
+    ("Sách sử ghi ông quê làng Đông Cứu, nay thuộc tỉnh Bắc Ninh.",
+     dict(bg='lang_song', cast=[],
           card=dict(type='map', title='QUÊ LÊ VĂN THỊNH', y=600,
                     pts=[[330, 300, 'THĂNG LONG', (200, 60, 40)], [720, 250, 'ĐÔNG CỨU', (214, 170, 60)]]),
           cam=[[1.0, 540, 960]]), 'lang'),
-    ("Thi đỗ xong, ông được vào cung hầu vua học, mà vua năm ấy mới chín tuổi.",
-     dict(bg='cung', cast=[TH(x=300, pose='chi', name='LÊ VĂN THỊNH', expr='thuong', talk=True),
-                           dict(id='vua', x=720, s=.7, pose='dung', name='VUA LÝ NHÂN TÔNG', expr='cuoi', flip=True, focus=True)],
-          card=dict(type='banner', text='VUA LÝ NHÂN TÔNG · SINH 1066', fs=30, y=566, delay=1.6)), 'lang'),
+    ("Thi đỗ xong, ông được vào cung hầu vua học.",
+     dict(bg='cung', cast=[TH(x=300, pose='chi', name='LÊ VĂN THỊNH', expr='thuong', talk=True, focus=True),
+                           dict(id='vua', x=720, s=.7, pose='dung', name='VUA LÝ NHÂN TÔNG', expr='cuoi', flip=True)]), 'lang'),
+    ("Mà vua năm ấy mới chín tuổi.",
+     dict(bg='cung', cast=[TH(x=300, pose='dung', name='LÊ VĂN THỊNH', expr='cuoi'),
+                           dict(id='vua', x=720, s=.7, pose='gio', name='VUA LÝ NHÂN TÔNG', expr='cuoi', flip=True, focus=True)],
+          card=dict(type='banner', text='VUA LÝ NHÂN TÔNG · SINH 1066', fs=30, y=566)), 'lang'),
     # --- vào ngục
     ("Một người như thế, sao lại vào ngục lúc nửa đêm?",
      dict(bg='nguc_dem', label='BUỒNG GIAM', lantern=(540, 960),
           cast=[K(x=300, pose='ngoi', expr='ngac'), TH(x=700, pose='dung', name='LÊ VĂN THỊNH', expr='thuong', flip=True)]), 'cang'),
     ("Ông sai mở cửa, rồi ngồi xếp bằng trên chiếu rơm, ngay trước mặt tôi.",
-     dict(bg='nguc_dem', lantern=(540, 980),
+     dict(bg='nguc_dem', lantern=(540, 980), mat=True,
           cast=[K(x=330, pose='ngoi', expr='thuong'), TH(x=730, pose='ngoi', name='LÊ VĂN THỊNH', expr='thuong', flip=True, focus=True)]), 'lang'),
     ("Ông hỏi câu đầu tiên: đấu đồng ai đúc, tiền đâu mà đúc?",
      dict(bg='nguc_dem', lantern=(540, 980),
@@ -90,7 +93,7 @@ S = [
      dict(bg='nguc_dem', lantern=(540, 980),
           cast=[K(x=330, pose='ngoi_tay', expr='thuong', talk=True, focus=True), TH(x=730, pose='ngoi', name='LÊ VĂN THỊNH', expr='thuong', flip=True)],
           card=dict(type='paper', title='HAI BẢN SỔ', lines=['LÀNG GIỮ 1 BẢN', 'CHÂU GIỮ 1 BẢN', '!CUỐI VỤ: ĐỐI CHIẾU'], fs=38, y=570, stagger=0.7)), 'lang'),
-    ("Ông bật cười, ngươi coi cả làng như kẻ trộm à?",
+    ("Ông bật cười: ngươi coi cả làng như kẻ trộm à?",
      dict(bg='nguc_dem', lantern=(540, 980),
           cast=[K(x=330, pose='ngoi', expr='ngac'), TH(x=730, pose='ngoi_tay', name='LÊ VĂN THỊNH', expr='cuoi', flip=True, talk=True, focus=True)]), 'cang'),
     # --- suốt đêm tranh luận
@@ -101,7 +104,7 @@ S = [
      dict(bg='nguc_dem', lantern=(540, 980), cast=[K(x=540, pose='ngoi', expr='buon', focus=True)],
           card=dict(type='paper', lines=['BẢNG TÍNH ≠ CON NGƯỜI'], fs=44, y=600)), 'buon'),
     ("Nếu là bạn, bạn tin cái đấu bằng đồng, hay tin lời hào trưởng?",
-     dict(bg='nguc_dem', cast=[K(x=300, pose='ngoi', expr='thuong'), dict(id='haotruong', x=780, name='HÀO TRƯỞNG', expr='gian', flip=True)],
+     dict(bg='lang_song', cast=[K(x=300, pose='dung', expr='thuong'), dict(id='haotruong', x=780, name='HÀO TRƯỞNG', expr='gian', flip=True)],
           baskets=[[540, 150, 'ĐẤU ĐỒNG', 1]],
           card=dict(type='choice', a='ĐẤU BẰNG ĐỒNG', b='LỜI HÀO TRƯỞNG', fs=36, y=580)), 'lang'),
     ("Ông Thịnh nói, thuế nặng hay nhẹ là việc của triều đình.",
@@ -114,7 +117,7 @@ S = [
      dict(bg='nguc_dem', cast=[K(x=540, pose='ngoi_tay', expr='thuong', talk=True)],
           card=dict(type='table', cols=['LÀNG TÔI', 'SỔ', 'THẬT'], rows=[['Thóc nộp châu', '300 đấu', '270 đấu']], cw=[260, 200, 200], hl=0, y=600)), 'cang'),
     ("Ba mươi đấu ấy chẳng ai thấy, nhưng cả làng phải gánh.",
-     dict(bg='lang_song', cast=[dict(id='tu', x=260, s=.8, pose='di'), dict(id='tu', x=520, s=.8, pose='di'), dict(id='tu', x=780, s=.8, pose='di')],
+     dict(bg='lang_song', cast=[dict(id='tu', x=200, s=.8, pose='di', ganh=True), dict(id='tu', x=540, s=.8, pose='di', ganh=True), dict(id='tu', x=880, s=.8, pose='di', ganh=True)],
           card=dict(type='paper', lines=['!HỤT 30 ĐẤU', 'CẢ LÀNG GÁNH'], fs=46, y=580)), 'buon'),
     # --- ông đồ
     ("Đúng lúc ấy, ông đồ trong góc buồng ngồi dậy.",
@@ -133,25 +136,30 @@ S = [
      dict(bg='nguc', label='GÀ GÁY', cast=[K(x=330, pose='ngoi', expr='thuong'), TH(x=730, pose='giay', name='LÊ VĂN THỊNH', expr='thuong', flip=True, focus=True)]), 'cang'),
     ("Ông bảo, nói hay thì ai cũng nói được.",
      dict(bg='nguc', cast=[TH(x=560, pose='chi', name='LÊ VĂN THỊNH', expr='gian', talk=True, focus=True)]), 'cang'),
-    ("Muốn ra khỏi đây, ngươi phải đếm cho triều đình một kho thật.",
-     dict(bg='kho', baskets=[[230, 170, '', 1], [420, 170, '', 1], [610, 170, '', .9]],
-          cast=[TH(x=860, pose='chi', name='LÊ VĂN THỊNH', expr='gian', talk=True, flip=True, focus=True)],
-          card=dict(type='banner', text='ĐẾM MỘT KHO THẬT', fs=40, y=566)), 'cang'),
+    ("Sáng mai, quan coi thuế sẽ tự đến thử ngươi.",
+     dict(bg='nguc', cast=[K(x=300, pose='ngoi', expr='ngac'), TH(x=730, pose='chi', name='LÊ VĂN THỊNH', expr='gian', talk=True, flip=True, focus=True)],
+          card=dict(type='banner', text='QUAN THUẾ SẼ ĐẾN', fs=40, y=566)), 'cang'),
     ("Rồi ông dặn quan coi ngục đem sổ nợ của ông đồ ra soát lại.",
      dict(bg='nguc', cast=[TH(x=330, pose='chi', name='LÊ VĂN THỊNH', expr='thuong', talk=True), Q(x=720, pose='cui', prop='so', expr='so', flip=True)]), 'lang'),
-    ("Quan coi ngục tiễn ông ra, rồi quay lại nhìn tôi, không còn gọi tôi là gian tế.",
-     dict(bg='nguc', fg_bars=[640, 1080], cast=[K(x=320, pose='ngoi', expr='cuoi'), Q(x=820, pose='dung', expr='thuong', flip=True)]), 'ket'),
+    ("Quan coi ngục tiễn ông ra.",
+     dict(bg='nguc', cast=[TH(x=420, pose='di', name='LÊ VĂN THỊNH', expr='thuong', flip=True), Q(x=760, pose='cui', expr='so', flip=True)]), 'ket'),
+    ("Lúc quay lại, hắn không còn gọi tôi là gian tế.",
+     dict(bg='nguc', fg_bars=[640, 1080], cast=[K(x=320, pose='ngoi', expr='cuoi', focus=True), Q(x=840, pose='dung', expr='thuong', flip=True)]), 'ket'),
     # --- kết
-    ("Một kỹ sư năm 2026 như tôi, sắp ra khỏi ngục nhờ một mẩu than.",
+    ("Kỹ sư năm 2026 như tôi, mở cánh cửa đầu tiên bằng một mẩu than.",
      dict(bg='nguc_sang', cast=[K(x=540, pose='ngoi_than', expr='cuoi', focus=True)], cam=[[1.0, 540, 960], [1.15, 560, 1060]]), 'ket'),
-    ("Còn bạn, nếu được xin ông Thịnh một điều, bạn xin tự do cho tôi, hay xoá nợ cho ông đồ?",
+    ("Giờ đến lượt bạn chọn giúp tôi.",
+     dict(bg='nguc_sang', cast=[K(x=540, pose='chi', expr='cuoi', talk=True, focus=True)]), 'ket'),
+    ("Xin ông Thịnh tự do cho tôi, hay xoá nợ cho ông đồ?",
      dict(bg='nguc_sang', cast=[K(x=330, pose='ngoi', expr='thuong'), OD(x=730, pose='ngoi', expr='thuong', flip=True)],
           card=dict(type='choice', a='TỰ DO CHO KHẢI', b='XOÁ NỢ ÔNG ĐỒ', fs=34, y=580)), 'ket'),
 ]
 
 # đoạn đọc (mỗi đoạn xuống dòng = nghỉ dài hơn)
-PARA_BREAK_BEFORE = {2, 4, 7, 11, 18, 25, 29, 34}
-CHOICE = {20}
+PARA_STARTS = ('Tập trước', 'Ông giơ tờ giấy', 'Quan coi ngục khúm', 'Một người như thế', 'Câu ấy làm', 'Đúng lúc ấy', 'Gà gáy', 'Kỹ sư năm 2026')
+CHOICE_STARTS = ('Nếu là bạn',)
+PARA_BREAK_BEFORE = {i for i, (s, _, _) in enumerate(S) if s.startswith(PARA_STARTS)}
+CHOICE = {i for i, (s, _, _) in enumerate(S) if s.startswith(CHOICE_STARTS)}
 
 
 def tts_text():
