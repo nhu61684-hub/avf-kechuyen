@@ -1263,7 +1263,12 @@ def timeline(spec, dry):
     for i in range(n):
         starts.append(t)
         p = float(pauses[i]) if i < len(pauses) else 0.45
-        p = min(max(p, 0.28), 1.1)
+        p = min(max(p, 0.55), 1.1)
+        if spec['sents'][i].rstrip().endswith('?'):
+            p += 0.35
+        bt = spec.get('beats') or []
+        if i + 1 < len(bt) and (bt[i + 1].get('bg') != bt[i].get('bg') or bt[i + 1].get('type') != bt[i].get('type')) and not bt[i + 1].get('cont'):
+            p += 0.15
         t += durs[i] + p
     end_at = t + 0.2
     total = end_at + 2.6
