@@ -30,7 +30,7 @@ TU = lambda x, **kw: dict(id='tu', x=x, s=.62, pose='ngoi', **kw)
 S = [
     # --- HOOK xuyên không
     ("Tôi là kỹ sư năm 2026, trượt chân xuống sông Cầu giữa cơn giông.",
-     dict(bg='song_mua', rain=True, cast=[K(x=330, pose='gio', prop='so', ps=.7, expr='so', talk=True)],
+     dict(bg='song_mua', rain=True, cast=[dict(id='khai2026', name='KHẢI', x=330, pose='gio', prop='dt', ps=1, expr='so', talk=True)],
           cam=[[1.0, 540, 960], [1.12, 420, 1060]]), 'mo'),
     ("Mở mắt ra, tôi đã ở năm 1075, thời vua Lý Nhân Tông.",
      dict(bg='lang_song', cast=[K(x=420, pose='ngoi', expr='ngac', talk=True)], cam=[[1.08, 470, 1060], [1.0, 540, 960]]), 'mo'),
