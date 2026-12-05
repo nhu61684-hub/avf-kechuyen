@@ -1,0 +1,1204 @@
+{
+ "work": "Lão Hạc",
+ "ep": 7,
+ "job": "lt-xklh7",
+ "title": "Bão đến, tôi có nửa ngày để cứu vườn lão Hạc",
+ "hook_text": "Xuyên không thành lão Hạc",
+ "nguon": {
+  "bao_pha_sach_hoa_mau": [
+   "vietjack.com/soan-van-8/tom-tat-lao-hac.jsp",
+   "toplist.vn tóm tắt Lão Hạc",
+   "loigiaihay.com phân tích Lão Hạc"
+  ],
+  "om_hai_thang_muoi_tam_ngay": [
+   "loigiaihay.com/van-ban-lao-hac (nguyên văn)",
+   "hoatieu.vn phân tích nhân vật lão Hạc (ốm hơn 2 tháng)"
+  ],
+  "tien_danh_dum_het_nhan": [
+   "loigiaihay.com/van-ban-lao-hac (nguyên văn: bây giờ hết nhẵn)",
+   "thegioididong.com bài phân tích (trận ốm tiêu hao tiền dành dụm)"
+  ],
+  "lang_mat_mua_gia_gao_cao": [
+   "hoatieu.vn (làng mất mùa sợi, giá gạo ngày một cao)",
+   "loigiaihay.com phân tích (đói kém mất mùa)"
+  ],
+  "ghi_chu": "Phần xuyên không (nhổ rau bán sớm, đào rãnh, chằng mái, giữ người khô) là phóng tác."
+ },
+ "shots": [
+  {
+   "say": "Tôi là người xuyên không vào thân lão Hạc.",
+   "bg": "nha",
+   "o": {},
+   "cast": [
+    {
+     "who": "lao",
+     "x": 540,
+     "e": "ngac",
+     "act": "jump",
+     "s": 1.05
+    }
+   ],
+   "cam": [
+    1.0,
+    1.08,
+    [
+     540,
+     1000
+    ],
+    [
+     540,
+     960
+    ]
+   ]
+  },
+  {
+   "say": "Bão sắp đến, tôi có đúng nửa ngày để cứu vườn.",
+   "bg": "vuon",
+   "o": {
+    "u": true,
+    "gio": true
+   },
+   "cast": [
+    {
+     "who": "lao",
+     "x": 300,
+     "to": 560,
+     "e": "lo",
+     "act": "run",
+     "then": "point",
+     "tag": "LÃO HẠC (TÔI)"
+    },
+    {
+     "who": "vang",
+     "x": 180,
+     "to": 400,
+     "act": "walk",
+     "y": 1290
+    }
+   ],
+   "cam": [
+    1.04,
+    1.0,
+    [
+     500,
+     1000
+    ],
+    [
+     540,
+     980
+    ]
+   ]
+  },
+  {
+   "say": "Tập trước, tôi vừa nhờ ông giáo viết thư gọi con trai lão về.",
+   "bg": "nha",
+   "o": {
+    "dem": true
+   },
+   "cast": [
+    {
+     "who": "giao",
+     "x": 360,
+     "act": "talk",
+     "e": "vui",
+     "do": "thu"
+    },
+    {
+     "who": "lao",
+     "x": 740,
+     "act": "stand",
+     "e": "thuong"
+    }
+   ],
+   "cam": [
+    1.0,
+    1.05,
+    [
+     540,
+     980
+    ],
+    [
+     580,
+     980
+    ]
+   ]
+  },
+  {
+   "say": "Trong truyện gốc, trận bão phá sạch hoa màu, rồi lão ốm hai tháng mười tám ngày.",
+   "bg": "giay",
+   "paper": {
+    "lines": [
+     [
+      "Truyện gốc:",
+      "den"
+     ],
+     [
+      "bão phá sạch hoa màu",
+      "do"
+     ],
+     [
+      "ốm 2 tháng 18 ngày",
+      "do"
+     ]
+    ],
+    "icons": [
+     "mua",
+     "rau"
+    ]
+   }
+  },
+  {
+   "say": "Tiền dành dụm cho con theo trận ốm ấy mà hết nhẵn.",
+   "bg": "nha",
+   "o": {
+    "dem": true,
+    "giuong": true
+   },
+   "cast": [
+    {
+     "who": "lao",
+     "x": 700,
+     "act": "stand",
+     "e": "buon",
+     "do": "ong"
+    }
+   ],
+   "cam": [
+    1.0,
+    1.1,
+    [
+     640,
+     1000
+    ],
+    [
+     700,
+     980
+    ]
+   ]
+  },
+  {
+   "say": "Ở thời tôi, cơn bão là hạn chót, còn cái vườn là dự án phải bàn giao.",
+   "bg": "vutru",
+   "cast": [
+    {
+     "who": "lao",
+     "x": 540,
+     "y": 1250,
+     "act": "point",
+     "e": "quyet"
+    }
+   ],
+   "cam": [
+    1.0,
+    1.06,
+    [
+     540,
+     1000
+    ],
+    [
+     540,
+     1000
+    ]
+   ]
+  },
+  {
+   "say": "Tôi kẻ ba việc lên mảnh giấy: nhổ rau, đào rãnh, chằng mái.",
+   "bg": "giay",
+   "paper": {
+    "lines": [
+     [
+      "Trước bão:",
+      "den"
+     ],
+     [
+      "1. Nhổ rau lớn",
+      "xanh"
+     ],
+     [
+      "2. Đào rãnh",
+      "xanh"
+     ],
+     [
+      "3. Chằng mái",
+      "xanh"
+     ]
+    ],
+    "icons": [
+     "rau",
+     "mua"
+    ]
+   }
+  },
+  {
+   "say": "Việc thứ nhất, rau nào đã lớn thì nhổ ngay, bán non còn hơn mất trắng.",
+   "bg": "vuon",
+   "o": {
+    "u": true,
+    "trong": [
+     1
+    ]
+   },
+   "cast": [
+    {
+     "who": "lao",
+     "x": 420,
+     "y": 1300,
+     "act": "pull",
+     "e": "quyet"
+    },
+    {
+     "who": "binh",
+     "x": 780,
+     "y": 1300,
+     "act": "carry",
+     "do": "ro",
+     "e": "vui"
+    }
+   ],
+   "cam": [
+    1.08,
+    1.0,
+    [
+     460,
+     1080
+    ],
+    [
+     540,
+     1000
+    ]
+   ]
+  },
+  {
+   "say": "Binh Tư gánh hai thúng rau ra chợ huyện, bán vội trước khi trời đổ mưa.",
+   "bg": "lang",
+   "o": {
+    "u": true,
+    "flip": true
+   },
+   "cast": [
+    {
+     "who": "binh",
+     "x": 820,
+     "to": 300,
+     "act": "ganh",
+     "do": "ganh",
+     "e": "thuong"
+    },
+    {
+     "who": "dan",
+     "x": 120,
+     "y": 1150,
+     "s": 0.55,
+     "act": "walk",
+     "to": 380
+    }
+   ],
+   "cam": [
+    1.0,
+    1.05,
+    [
+     600,
+     1000
+    ],
+    [
+     440,
+     1000
+    ]
+   ]
+  },
+  {
+   "say": "Hắn cằn nhằn rau còn non, bán chẳng được giá, tôi bảo được đồng nào hay đồng ấy.",
+   "bg": "lang",
+   "o": {
+    "u": true
+   },
+   "cast": [
+    {
+     "who": "binh",
+     "x": 720,
+     "act": "talk",
+     "e": "gian",
+     "do": "ganh"
+    },
+    {
+     "who": "lao",
+     "x": 340,
+     "act": "stand",
+     "e": "vui"
+    }
+   ],
+   "cam": [
+    1.06,
+    1.0,
+    [
+     700,
+     1000
+    ],
+    [
+     540,
+     1000
+    ]
+   ]
+  },
+  {
+   "say": "Việc thứ hai, tôi đào rãnh quanh từng luống, nối thẳng ra ao.",
+   "bg": "vuon",
+   "o": {
+    "u": true,
+    "ranh": true,
+    "trong": [
+     1
+    ]
+   },
+   "cast": [
+    {
+     "who": "lao",
+     "x": 520,
+     "y": 1290,
+     "act": "dig",
+     "do": "cuoc",
+     "e": "quyet"
+    }
+   ],
+   "cam": [
+    1.0,
+    1.08,
+    [
+     540,
+     1050
+    ],
+    [
+     520,
+     1080
+    ]
+   ]
+  },
+  {
+   "say": "Nước có lối đi thì không đọng lại làm úng rễ rau.",
+   "bg": "vutru",
+   "cast": [
+    {
+     "who": "lao",
+     "x": 540,
+     "y": 1250,
+     "act": "talk",
+     "e": "vui"
+    }
+   ],
+   "cam": [
+    1.06,
+    1.0,
+    [
+     540,
+     1000
+    ],
+    [
+     540,
+     1000
+    ]
+   ]
+  },
+  {
+   "say": "Ông giáo sang, thấy tôi cắm cọc tre giữa luống, hỏi tôi định làm gì.",
+   "bg": "vuon",
+   "o": {
+    "u": true,
+    "ranh": true,
+    "coc": true,
+    "trong": [
+     1
+    ]
+   },
+   "cast": [
+    {
+     "who": "lao",
+     "x": 340,
+     "y": 1300,
+     "act": "stand",
+     "do": "coc",
+     "e": "thuong"
+    },
+    {
+     "who": "giao",
+     "x": 980,
+     "to": 760,
+     "y": 1300,
+     "act": "walk",
+     "then": "talk",
+     "e": "ngac"
+    }
+   ],
+   "cam": [
+    1.0,
+    1.05,
+    [
+     540,
+     1000
+    ],
+    [
+     560,
+     1020
+    ]
+   ]
+  },
+  {
+   "say": "Tôi bảo, cọc giữ cây, rơm phủ đất, mưa to cũng không cuốn trôi lớp đất màu.",
+   "bg": "vuon",
+   "o": {
+    "u": true,
+    "ranh": true,
+    "coc": true,
+    "rom": true,
+    "trong": [
+     1
+    ]
+   },
+   "cast": [
+    {
+     "who": "lao",
+     "x": 360,
+     "y": 1300,
+     "act": "talk",
+     "e": "vui"
+    },
+    {
+     "who": "giao",
+     "x": 760,
+     "y": 1300,
+     "act": "stand",
+     "e": "vui"
+    }
+   ],
+   "cam": [
+    1.05,
+    1.0,
+    [
+     420,
+     1000
+    ],
+    [
+     540,
+     1000
+    ]
+   ]
+  },
+  {
+   "say": "Ông giáo bật cười, bảo dạo này lão Hạc nói chuyện như người thành phố.",
+   "bg": "vuon",
+   "o": {
+    "u": true,
+    "ranh": true,
+    "coc": true,
+    "rom": true,
+    "trong": [
+     1
+    ]
+   },
+   "cast": [
+    {
+     "who": "giao",
+     "x": 700,
+     "y": 1300,
+     "act": "talk",
+     "e": "vui"
+    },
+    {
+     "who": "lao",
+     "x": 360,
+     "y": 1300,
+     "act": "stand",
+     "e": "ngac"
+    }
+   ],
+   "cam": [
+    1.0,
+    1.08,
+    [
+     620,
+     1000
+    ],
+    [
+     680,
+     980
+    ]
+   ]
+  },
+  {
+   "say": "Chiều xuống, gió bắt đầu rít qua bụi tre đầu ngõ.",
+   "bg": "duong",
+   "o": {
+    "u": true,
+    "gio": true
+   },
+   "cast": [
+    {
+     "who": "lao",
+     "x": 540,
+     "y": 1240,
+     "act": "stand",
+     "e": "lo"
+    }
+   ],
+   "cam": [
+    1.1,
+    1.0,
+    [
+     540,
+     900
+    ],
+    [
+     540,
+     960
+    ]
+   ]
+  },
+  {
+   "say": "Việc thứ ba, tôi lấy dây thừng chằng mái tranh xuống mấy cọc đóng sâu dưới đất.",
+   "bg": "lang",
+   "o": {
+    "u": true,
+    "gio": true,
+    "rao": false
+   },
+   "cast": [
+    {
+     "who": "lao",
+     "x": 520,
+     "act": "tie",
+     "do": "day",
+     "e": "quyet"
+    },
+    {
+     "who": "vang",
+     "x": 800,
+     "act": "stand",
+     "y": 1290
+    }
+   ],
+   "cam": [
+    1.0,
+    1.06,
+    [
+     400,
+     960
+    ],
+    [
+     460,
+     980
+    ]
+   ]
+  },
+  {
+   "say": "Ở thời tôi, người ta còn buộc chặt mái tôn trước bão, huống hồ mái tranh.",
+   "bg": "vutru",
+   "cast": [
+    {
+     "who": "lao",
+     "x": 540,
+     "y": 1250,
+     "act": "talk",
+     "e": "thuong"
+    }
+   ],
+   "cam": [
+    1.0,
+    1.06,
+    [
+     540,
+     1000
+    ],
+    [
+     540,
+     1000
+    ]
+   ]
+  },
+  {
+   "say": "Cậu Vàng được gọi vào nhà, nằm yên dưới gầm giường.",
+   "bg": "nha",
+   "o": {
+    "giuong": true,
+    "u": true
+   },
+   "cast": [
+    {
+     "who": "vang",
+     "x": 330,
+     "y": 1268,
+     "act": "nam"
+    },
+    {
+     "who": "lao",
+     "x": 760,
+     "act": "talk",
+     "e": "vui"
+    }
+   ],
+   "cam": [
+    1.08,
+    1.0,
+    [
+     400,
+     1100
+    ],
+    [
+     540,
+     1000
+    ]
+   ]
+  },
+  {
+   "say": "Nó rên khe khẽ mỗi lần gió giật, tôi xoa đầu cho nó nằm yên.",
+   "bg": "nha",
+   "o": {
+    "giuong": true,
+    "dem": true
+   },
+   "cast": [
+    {
+     "who": "vang",
+     "x": 330,
+     "y": 1268,
+     "act": "nam"
+    },
+    {
+     "who": "lao",
+     "x": 560,
+     "act": "sit",
+     "e": "thuong"
+    }
+   ],
+   "cam": [
+    1.0,
+    1.1,
+    [
+     440,
+     1060
+    ],
+    [
+     420,
+     1080
+    ]
+   ]
+  },
+  {
+   "say": "Đêm ấy, bão về thật, mưa quất trắng cả con ngõ.",
+   "bg": "duong",
+   "o": {
+    "dem": true,
+    "mua": 3,
+    "gio": true,
+    "nuoc": true,
+    "chop": true
+   },
+   "cast": [],
+   "cam": [
+    1.0,
+    1.1,
+    [
+     540,
+     960
+    ],
+    [
+     540,
+     900
+    ]
+   ]
+  },
+  {
+   "say": "Gió đổi hướng liên tục, mái tranh rung lên từng đợt nhưng dây thừng vẫn giữ chặt.",
+   "bg": "lang",
+   "o": {
+    "dem": true,
+    "mua": 3,
+    "gio": true,
+    "rao": false,
+    "chop": true,
+    "nuoc": true
+   },
+   "cast": [],
+   "cam": [
+    1.08,
+    1.0,
+    [
+     300,
+     900
+    ],
+    [
+     400,
+     960
+    ]
+   ]
+  },
+  {
+   "say": "Tôi ngồi trong nhà, ấm nước sôi trên bếp, quần áo khô gác sẵn một bên.",
+   "bg": "nha",
+   "o": {
+    "dem": true,
+    "bep": true,
+    "flip": true
+   },
+   "cast": [
+    {
+     "who": "lao",
+     "x": 420,
+     "act": "sit",
+     "e": "thuong"
+    }
+   ],
+   "cam": [
+    1.0,
+    1.06,
+    [
+     540,
+     1000
+    ],
+    [
+     600,
+     1000
+    ]
+   ]
+  },
+  {
+   "say": "Tôi không ra vườn giữa đêm, vì người già dầm mưa lạnh rất dễ đổ bệnh.",
+   "bg": "vutru",
+   "cast": [
+    {
+     "who": "lao",
+     "x": 540,
+     "y": 1250,
+     "act": "stand",
+     "e": "quyet"
+    }
+   ],
+   "cam": [
+    1.06,
+    1.0,
+    [
+     540,
+     1000
+    ],
+    [
+     540,
+     1000
+    ]
+   ]
+  },
+  {
+   "say": "Gần sáng, một tiếng rắc vang lên phía sau nhà.",
+   "bg": "nha",
+   "o": {
+    "dem": true
+   },
+   "cast": [
+    {
+     "who": "lao",
+     "x": 540,
+     "act": "jump",
+     "e": "so"
+    }
+   ],
+   "cam": [
+    1.12,
+    1.0,
+    [
+     540,
+     960
+    ],
+    [
+     540,
+     1000
+    ]
+   ]
+  },
+  {
+   "say": "Cây chuối gãy ngang, đổ xuống ngay mép luống rau muống.",
+   "bg": "vuon",
+   "o": {
+    "u": true,
+    "mua": 1,
+    "chuoi": "gay",
+    "nuoc": true,
+    "ranh": true,
+    "rom": true,
+    "trong": [
+     1
+    ]
+   },
+   "cast": [
+    {
+     "who": "vang",
+     "x": 260,
+     "y": 1300,
+     "act": "stand"
+    }
+   ],
+   "cam": [
+    1.0,
+    1.08,
+    [
+     620,
+     1050
+    ],
+    [
+     700,
+     1080
+    ]
+   ]
+  },
+  {
+   "say": "Tôi nhìn qua khe cửa nhưng không chạy ra, đợi trời sáng hẳn, gió ngớt mới bước ra vườn.",
+   "bg": "nha",
+   "o": {
+    "dem": true
+   },
+   "cast": [
+    {
+     "who": "lao",
+     "x": 700,
+     "act": "stand",
+     "e": "lo"
+    }
+   ],
+   "cam": [
+    1.0,
+    1.1,
+    [
+     700,
+     900
+    ],
+    [
+     760,
+     860
+    ]
+   ]
+  },
+  {
+   "say": "Sáng ra, tôi đi một vòng quanh vườn, đếm lại từng luống.",
+   "bg": "vuon",
+   "o": {
+    "nuoc": true,
+    "ranh": true,
+    "rom": true,
+    "dap": true,
+    "trong": [
+     1
+    ]
+   },
+   "cast": [
+    {
+     "who": "lao",
+     "x": 160,
+     "to": 700,
+     "y": 1300,
+     "act": "walk",
+     "then": "stand",
+     "e": "thuong"
+    },
+    {
+     "who": "vang",
+     "x": 60,
+     "to": 560,
+     "act": "walk",
+     "y": 1320
+    }
+   ],
+   "cam": [
+    1.05,
+    1.05,
+    [
+     380,
+     1040
+    ],
+    [
+     660,
+     1040
+    ]
+   ]
+  },
+  {
+   "say": "Luống phủ rơm vẫn còn nguyên đất, rãnh đầy nước nhưng nước chảy ra ao.",
+   "bg": "vuon",
+   "o": {
+    "nuoc": true,
+    "ranh": true,
+    "rom": true,
+    "dap": true,
+    "trong": [
+     1
+    ]
+   },
+   "cast": [
+    {
+     "who": "lao",
+     "x": 540,
+     "y": 1300,
+     "act": "point",
+     "e": "vui"
+    }
+   ],
+   "cam": [
+    1.1,
+    1.0,
+    [
+     540,
+     1250
+    ],
+    [
+     540,
+     1050
+    ]
+   ]
+  },
+  {
+   "say": "Ông giáo đứng ở bờ rào, nhìn mãi rồi bảo vườn còn được quá nửa.",
+   "bg": "lang",
+   "o": {
+    "nuoc": true
+   },
+   "cast": [
+    {
+     "who": "giao",
+     "x": 720,
+     "act": "talk",
+     "e": "ngac"
+    },
+    {
+     "who": "lao",
+     "x": 360,
+     "act": "stand",
+     "e": "vui"
+    }
+   ],
+   "cam": [
+    1.0,
+    1.05,
+    [
+     540,
+     1000
+    ],
+    [
+     600,
+     1000
+    ]
+   ]
+  },
+  {
+   "say": "Binh Tư về, dốc ra một nắm tiền bán rau, vì trước bão ai cũng mua để dành.",
+   "bg": "lang",
+   "o": {
+    "nuoc": true,
+    "flip": true
+   },
+   "cast": [
+    {
+     "who": "binh",
+     "x": 700,
+     "act": "talk",
+     "e": "vui",
+     "do": "tien"
+    },
+    {
+     "who": "lao",
+     "x": 360,
+     "act": "stand",
+     "e": "ngac"
+    }
+   ],
+   "cam": [
+    1.06,
+    1.0,
+    [
+     700,
+     1000
+    ],
+    [
+     540,
+     1000
+    ]
+   ]
+  },
+  {
+   "say": "Hắn gãi đầu, bảo lần đầu thấy người ta tranh nhau mua cả rau non.",
+   "bg": "lang",
+   "o": {
+    "nuoc": true,
+    "flip": true
+   },
+   "cast": [
+    {
+     "who": "binh",
+     "x": 700,
+     "act": "talk",
+     "e": "vui"
+    },
+    {
+     "who": "lao",
+     "x": 360,
+     "act": "stand",
+     "e": "vui",
+     "do": "tien"
+    }
+   ],
+   "cam": [
+    1.0,
+    1.06,
+    [
+     540,
+     1000
+    ],
+    [
+     600,
+     980
+    ]
+   ]
+  },
+  {
+   "say": "Tôi chia ngay số tiền ấy vào ống tre, có hẳn một phần cho con.",
+   "bg": "nha",
+   "o": {},
+   "cast": [
+    {
+     "who": "lao",
+     "x": 540,
+     "act": "carry",
+     "do": "ong",
+     "e": "vui"
+    }
+   ],
+   "cam": [
+    1.0,
+    1.08,
+    [
+     540,
+     1000
+    ],
+    [
+     540,
+     960
+    ]
+   ]
+  },
+  {
+   "say": "Sau bão, vườn còn quá nửa, người không ốm, tiền vẫn vào ống.",
+   "bg": "giay",
+   "paper": {
+    "lines": [
+     [
+      "Sau bão:",
+      "den"
+     ],
+     [
+      "Vườn còn quá nửa",
+      "xanh"
+     ],
+     [
+      "Người không ốm",
+      "xanh"
+     ],
+     [
+      "Tiền vào ống tre",
+      "xanh"
+     ]
+    ],
+    "marks": {
+     "1": "tick",
+     "2": "tick",
+     "3": "tick"
+    },
+    "icons": [
+     "ong",
+     "chongxu"
+    ]
+   }
+  },
+  {
+   "say": "Nhưng chiều hôm ấy, Binh Tư mang về một tin còn đáng sợ hơn bão.",
+   "bg": "duong",
+   "o": {
+    "chieu": true
+   },
+   "cast": [
+    {
+     "who": "binh",
+     "x": 540,
+     "y": 1150,
+     "to": 540,
+     "act": "run",
+     "e": "lo",
+     "s": 0.8
+    }
+   ],
+   "cam": [
+    1.0,
+    1.1,
+    [
+     540,
+     960
+    ],
+    [
+     540,
+     1000
+    ]
+   ]
+  },
+  {
+   "say": "Làng mất mùa, giá gạo ngoài chợ mỗi ngày một cao.",
+   "bg": "giay",
+   "paper": {
+    "lines": [
+     [
+      "Làng mất mùa",
+      "do"
+     ],
+     [
+      "Giá gạo:",
+      "den"
+     ],
+     [
+      "mỗi ngày một cao",
+      "do"
+     ]
+    ],
+    "icons": [
+     "gao",
+     "mui_ten"
+    ]
+   }
+  },
+  {
+   "say": "Cứu được vườn rồi, giờ tôi phải lo đến miếng ăn.",
+   "bg": "lang",
+   "o": {
+    "chieu": true
+   },
+   "cast": [
+    {
+     "who": "lao",
+     "x": 540,
+     "act": "stand",
+     "e": "lo"
+    },
+    {
+     "who": "vang",
+     "x": 760,
+     "act": "stand",
+     "y": 1290,
+     "flip": true
+    }
+   ],
+   "cam": [
+    1.0,
+    1.1,
+    [
+     540,
+     1000
+    ],
+    [
+     540,
+     980
+    ]
+   ]
+  }
+ ]
+}
