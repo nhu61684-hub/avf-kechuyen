@@ -306,6 +306,7 @@ def get_bg(name):
 # =================================================================== NHÂN VẬT
 LOOKS = {
     'khai':   dict(robe=(124, 84, 44), belt=(214, 170, 70), pants=(52, 44, 36), leg='soc', hair='ngan', skin=(238, 196, 150)),
+    'khai2026': dict(robe=(44, 84, 156), belt=(30, 30, 36), pants=(40, 44, 56), leg='soc', hair='ngan', skin=(238, 196, 150)),
     'thinh':  dict(robe=(36, 66, 112), belt=(236, 236, 226), pants=(30, 34, 46), leg='dai', hair='khan', skin=(234, 194, 150), long=True),
     'quan':   dict(robe=(46, 74, 120), belt=(214, 170, 70), pants=(30, 34, 46), leg='dai', hair='mu', skin=(226, 184, 140), long=True),
     'linh':   dict(robe=(110, 66, 40), belt=(60, 40, 26), pants=(46, 36, 28), leg='soc', hair='do', skin=(224, 176, 128)),
@@ -360,6 +361,9 @@ def prop_draw(d, kind, p, s, t):
         d.polygon([(x - 12 * s, y - 330 * s), (x, y - 380 * s), (x + 12 * s, y - 330 * s)], fill=(200, 200, 196), outline=INK)
     elif kind == 'bat':
         d.chord([x - 30 * s, y - 20 * s, x + 30 * s, y + 24 * s], 0, 180, fill=(236, 232, 220), outline=INK, width=max(3, int(4 * s)))
+    elif kind == 'dt':
+        d.rounded_rectangle([x - 22 * s, y - 40 * s, x + 22 * s, y + 40 * s], radius=int(8 * s), fill=(30, 32, 38), outline=INK, width=max(3, int(4 * s)))
+        d.rectangle([x - 16 * s, y - 32 * s, x + 16 * s, y + 26 * s], fill=(90, 130, 170))
     elif kind == 'so':
         d.rectangle([x - 40 * s, y - 52 * s, x + 40 * s, y + 52 * s], fill=(196, 150, 80), outline=INK, width=max(3, int(4 * s)))
         d.rectangle([x - 26 * s, y - 36 * s, x + 26 * s, y - 10 * s], fill=(246, 238, 214), outline=INK, width=2)
@@ -558,8 +562,11 @@ def draw_char(im, c, t, talking=False):
         top = hc[1] - hr - (30 * s if L['hair'] in ('mu', 'bui', 'mu_vang') else 14 * s)
         if bow:
             top += 60 * s
-        name_board(ImageDraw.Draw(im), nm, hc[0] if not bow else hc[0] + 70 * s * flip, top, max(0.62, min(1.0, s)))
+        NAMES.append((nm, hc[0] if not bow else hc[0] + 70 * s * flip, top, max(0.62, min(1.0, s))))
     return (hc[0], hc[1])
+
+
+NAMES = []
 
 
 # =================================================================== THẺ / BẢNG
@@ -794,6 +801,9 @@ def split_chunks(sent):
 
 # =================================================================== ÂM THANH
 def fetch(url, path):
+    if not str(url).startswith('http'):
+        cand = url if os.path.exists(url) else os.path.join(os.path.dirname(HERE), url)
+        return cand
     if os.path.exists(path) and os.path.getsize(path) > 0:
         return path
     req = urllib.request.Request(url, headers={'User-Agent': 'Mozilla/5.0'})
@@ -965,7 +975,10 @@ def framing(sh, chunk_k, focus):
         c = cams[min(chunk_k, len(cams) - 1)]
         return float(c[0]), float(c[1]), float(c[2])
     fx, fy = focus
-    cyc = [(1.0, 540, 960), (1.16, fx, fy + 120), (1.07, (fx + 540) / 2, 990)]
+    if sh.get('card'):
+        cyc = [(1.0, 540, 960), (1.05, fx, 1010), (1.03, (fx + 540) / 2, 990)]
+    else:
+        cyc = [(1.0, 540, 960), (1.16, fx, fy + 120), (1.07, (fx + 540) / 2, 990)]
     z, cx, cy = cyc[chunk_k % 3]
     return z, cx, cy
 
@@ -1041,6 +1054,7 @@ def main():
             notice_board(d, *sh['board'])
         talking = (starts[i] <= tt <= starts[i] + durs[i])
         focus = (540, 1000)
+        NAMES.clear()
         for c in sh.get('cast', []):
             hc = draw_char(im, c, lt + (hash(c.get('id')) % 7) * .3, talking and c.get('talk', False))
             if c.get('focus') or focus == (540, 1000):
@@ -1055,6 +1069,9 @@ def main():
             b = sh['fg_bars']
             lay = bars_layer(b[0], b[1], bgn.endswith('dem'))
             im.paste(lay, (0, 0), lay)
+        dn = ImageDraw.Draw(im)
+        for (nm, nx, ny, ns) in NAMES:
+            name_board(dn, nm, nx, ny, ns)
         if sh.get('rain'):
             d = ImageDraw.Draw(im)
             for (x, y, L) in rain:
