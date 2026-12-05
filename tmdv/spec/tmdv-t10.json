@@ -1,0 +1,1225 @@
+{
+"series": "THIÊN MỆNH ĐẠI VIỆT",
+"ep_label": "TẬP 10 · LÊ VĂN THỊNH",
+"tag_label": "TRUYỆN HƯ CẤU – BỐI CẢNH CÓ THẬT",
+"hook_box": "XUYÊN KHÔNG VỀ NĂM 1075",
+"end_next": "TẬP 11: THỬ THÁCH CỦA QUAN THUẾ",
+"end_follow": "THEO DÕI CHIẾN SỬ KÝ",
+"end_note": "Hoạt hình minh hoạ, giản lược",
+"sents": [
+"Tôi là kỹ sư năm 2026, trượt chân xuống sông Cầu giữa cơn giông.",
+"Mở mắt ra, tôi đã ở năm 1075, thời vua Lý Nhân Tông.",
+"Tập trước, tôi làm bài thi của triều đình ngay trong ngục, bằng một mẩu than.",
+"Đêm ấy, một người áo nho sinh cầm bài của tôi, đứng ngoài song ngục.",
+"Ông giơ tờ giấy lên, hỏi kẻ nào đã viết bài này.",
+"Cả buồng giam im phăng phắc.",
+"Tôi đứng dậy, giơ bàn tay còn đen nhọ than.",
+"Quan coi ngục khúm núm, gọi người ấy là quan tân khoa Lê Văn Thịnh.",
+"Người đỗ đầu khoa thi Nho học đầu tiên của nhà Lý.",
+"Sách sử ghi ông quê làng Đông Cứu, nay thuộc Gia Bình, Bắc Ninh.",
+"Thi đỗ xong, ông được vào cung hầu vua học, mà vua năm ấy mới chín tuổi.",
+"Một người như thế, sao lại vào ngục lúc nửa đêm?",
+"Ông sai mở cửa, rồi ngồi xếp bằng trên chiếu rơm, ngay trước mặt tôi.",
+"Ông hỏi câu đầu tiên: đấu đồng ai đúc, tiền đâu mà đúc?",
+"Tôi nói, mỗi châu chỉ cần một cái, đúc một lần, đong cả trăm năm.",
+"Ông hỏi tiếp: sổ bốn cột, ai giữ sổ?",
+"Tôi đáp: làng giữ một bản, châu giữ một bản, cuối vụ đem ra đối chiếu.",
+"Ông bật cười, ngươi coi cả làng như kẻ trộm à?",
+"Câu ấy làm tôi cứng họng.",
+"Tôi quen nghĩ bằng bảng tính, quên rằng người ta còn có danh dự.",
+"Nếu là bạn, bạn tin cái đấu bằng đồng, hay tin lời hào trưởng?",
+"Ông Thịnh nói, thuế nặng hay nhẹ là việc của triều đình.",
+"Tôi cãi, nặng nhẹ chưa đáng sợ bằng đong sai.",
+"Làng tôi, sổ ghi 300 đấu, kho thật chỉ có 270.",
+"Ba mươi đấu ấy chẳng ai thấy, nhưng cả làng phải gánh.",
+"Đúng lúc ấy, ông đồ trong góc buồng ngồi dậy.",
+"Ông nói khẽ, ba mươi đấu ấy, có phần nhà tôi.",
+"Ông bị giam vì nợ thuế, nợ đúng phần thóc mà cái đấu hụt ăn mất.",
+"Ông Thịnh quay sang nhìn ông đồ rất lâu.",
+"Gà gáy, ông Thịnh cuộn tờ giấy lại, đứng dậy.",
+"Ông bảo, nói hay thì ai cũng nói được.",
+"Muốn ra khỏi đây, ngươi phải đếm cho triều đình một kho thật.",
+"Rồi ông dặn quan coi ngục đem sổ nợ của ông đồ ra soát lại.",
+"Quan coi ngục tiễn ông ra, rồi quay lại nhìn tôi, không còn gọi tôi là gian tế.",
+"Một kỹ sư năm 2026 như tôi, sắp ra khỏi ngục nhờ một mẩu than.",
+"Còn bạn, nếu được xin ông Thịnh một điều, bạn xin tự do cho tôi, hay xoá nợ cho ông đồ?"
+],
+"shots": [
+{
+"bg": "song_mua",
+"rain": true,
+"cast": [
+{
+"id": "khai2026",
+"name": "KHẢI",
+"x": 330,
+"pose": "gio",
+"prop": "dt",
+"ps": 1,
+"expr": "so",
+"talk": true
+}
+],
+"cam": [
+[
+1.0,
+540,
+960
+],
+[
+1.12,
+420,
+1060
+]
+]
+},
+{
+"bg": "lang_song",
+"cast": [
+{
+"id": "khai",
+"name": "KHẢI",
+"x": 420,
+"pose": "ngoi",
+"expr": "ngac",
+"talk": true
+}
+],
+"cam": [
+[
+1.08,
+470,
+1060
+],
+[
+1.0,
+540,
+960
+]
+]
+},
+{
+"bg": "nguc",
+"label": "TẬP TRƯỚC",
+"cast": [
+{
+"id": "khai",
+"name": "KHẢI",
+"x": 520,
+"pose": "ngoi_than",
+"expr": "thuong",
+"talk": true
+}
+],
+"card": {
+"type": "banner",
+"text": "MỘT ĐỀ THI · MỘT MẨU THAN",
+"fs": 32,
+"y": 566,
+"delay": 1.2
+}
+},
+{
+"bg": "nguc_dem",
+"fg_bars": [
+600,
+1080
+],
+"lantern": [
+840,
+1000
+],
+"cast": [
+{
+"id": "khai",
+"name": "KHẢI",
+"x": 300,
+"pose": "ngoi",
+"expr": "ngac"
+},
+{
+"id": "thinh",
+"x": 820,
+"pose": "giay",
+"name": "TÂN KHOA",
+"expr": "thuong"
+}
+]
+},
+{
+"bg": "nguc_dem",
+"label": "CANH BA",
+"lantern": [
+700,
+980
+],
+"cast": [
+{
+"id": "thinh",
+"x": 600,
+"pose": "giay",
+"name": "TÂN KHOA",
+"expr": "gian",
+"talk": true,
+"focus": true
+},
+{
+"id": "quan",
+"name": "QUAN COI NGỤC",
+"x": 860,
+"pose": "cam",
+"prop": "den",
+"s": 0.92
+}
+]
+},
+{
+"bg": "nguc_dem",
+"cast": [
+{
+"id": "tu",
+"x": 170,
+"s": 0.62,
+"pose": "ngoi",
+"flip": true
+},
+{
+"id": "tu",
+"x": 330,
+"s": 0.62,
+"pose": "ngoi"
+},
+{
+"id": "khai",
+"name": "KHẢI",
+"x": 560,
+"pose": "ngoi",
+"expr": "so"
+},
+{
+"id": "tu",
+"x": 860,
+"s": 0.62,
+"pose": "ngoi",
+"flip": true
+}
+],
+"cam": [
+[
+1.0,
+540,
+960
+],
+[
+1.14,
+560,
+1080
+]
+]
+},
+{
+"bg": "nguc_dem",
+"lantern": [
+760,
+1000
+],
+"cast": [
+{
+"id": "khai",
+"name": "KHẢI",
+"x": 460,
+"pose": "gio",
+"expr": "thuong",
+"focus": true
+},
+{
+"id": "thinh",
+"x": 800,
+"pose": "giay",
+"name": "TÂN KHOA",
+"expr": "ngac",
+"flip": true
+}
+]
+},
+{
+"bg": "nguc_dem",
+"label": "LÊ VĂN THỊNH · ĐỖ ĐẦU 1075",
+"lantern": [
+820,
+960
+],
+"cast": [
+{
+"id": "thinh",
+"x": 380,
+"pose": "dung",
+"name": "LÊ VĂN THỊNH",
+"expr": "thuong",
+"focus": true
+},
+{
+"id": "quan",
+"name": "QUAN COI NGỤC",
+"x": 760,
+"pose": "cui",
+"expr": "so",
+"talk": true,
+"flip": true
+}
+]
+},
+{
+"bg": "truong_thi",
+"cast": [
+{
+"id": "thinh",
+"x": 330,
+"pose": "dung",
+"name": "LÊ VĂN THỊNH",
+"expr": "cuoi",
+"focus": true
+},
+{
+"id": "tu",
+"x": 560,
+"s": 0.6
+},
+{
+"id": "linh",
+"x": 640,
+"s": 0.6
+},
+{
+"id": "tu",
+"x": 180,
+"s": 0.6,
+"flip": true
+}
+],
+"card": {
+"type": "banner",
+"text": "KHOA THI NHO HỌC ĐẦU TIÊN · 1075",
+"fs": 30,
+"y": 566
+}
+},
+{
+"bg": "nguc",
+"cast": [],
+"card": {
+"type": "map",
+"title": "QUÊ LÊ VĂN THỊNH",
+"y": 600,
+"pts": [
+[
+330,
+300,
+"THĂNG LONG",
+[
+200,
+60,
+40
+]
+],
+[
+720,
+250,
+"ĐÔNG CỨU",
+[
+214,
+170,
+60
+]
+]
+]
+},
+"cam": [
+[
+1.0,
+540,
+960
+]
+]
+},
+{
+"bg": "cung",
+"cast": [
+{
+"id": "thinh",
+"x": 300,
+"pose": "chi",
+"name": "LÊ VĂN THỊNH",
+"expr": "thuong",
+"talk": true
+},
+{
+"id": "vua",
+"x": 720,
+"s": 0.7,
+"pose": "dung",
+"name": "VUA LÝ NHÂN TÔNG",
+"expr": "cuoi",
+"flip": true,
+"focus": true
+}
+],
+"card": {
+"type": "banner",
+"text": "VUA LÝ NHÂN TÔNG · SINH 1066",
+"fs": 30,
+"y": 566,
+"delay": 1.6
+}
+},
+{
+"bg": "nguc_dem",
+"label": "BUỒNG GIAM",
+"lantern": [
+540,
+960
+],
+"cast": [
+{
+"id": "khai",
+"name": "KHẢI",
+"x": 300,
+"pose": "ngoi",
+"expr": "ngac"
+},
+{
+"id": "thinh",
+"x": 700,
+"pose": "dung",
+"name": "LÊ VĂN THỊNH",
+"expr": "thuong",
+"flip": true
+}
+]
+},
+{
+"bg": "nguc_dem",
+"lantern": [
+540,
+980
+],
+"cast": [
+{
+"id": "khai",
+"name": "KHẢI",
+"x": 330,
+"pose": "ngoi",
+"expr": "thuong"
+},
+{
+"id": "thinh",
+"x": 730,
+"pose": "ngoi",
+"name": "LÊ VĂN THỊNH",
+"expr": "thuong",
+"flip": true,
+"focus": true
+}
+]
+},
+{
+"bg": "nguc_dem",
+"lantern": [
+540,
+980
+],
+"cast": [
+{
+"id": "khai",
+"name": "KHẢI",
+"x": 330,
+"pose": "ngoi",
+"expr": "thuong"
+},
+{
+"id": "thinh",
+"x": 730,
+"pose": "ngoi_tay",
+"name": "LÊ VĂN THỊNH",
+"expr": "gian",
+"flip": true,
+"talk": true,
+"focus": true
+}
+],
+"card": {
+"type": "paper",
+"title": "CÂU HỎI 1",
+"lines": [
+"ĐẤU ĐỒNG: AI ĐÚC?",
+"TIỀN ĐÂU MÀ ĐÚC?"
+],
+"fs": 40,
+"y": 580,
+"delay": 0.8
+}
+},
+{
+"bg": "kho",
+"baskets": [
+[
+330,
+190,
+"ĐẤU MẪU BẰNG ĐỒNG",
+1
+],
+[
+690,
+170,
+"ĐẤU LÀNG",
+0.8
+]
+],
+"cast": [
+{
+"id": "khai",
+"name": "KHẢI",
+"x": 880,
+"pose": "chi",
+"expr": "thuong",
+"talk": true,
+"flip": true
+}
+],
+"card": {
+"type": "banner",
+"text": "1 CHÂU · 1 ĐẤU MẪU · DÙNG TRĂM NĂM",
+"fs": 30,
+"y": 566
+}
+},
+{
+"bg": "nguc_dem",
+"lantern": [
+540,
+980
+],
+"cast": [
+{
+"id": "khai",
+"name": "KHẢI",
+"x": 330,
+"pose": "ngoi",
+"expr": "thuong"
+},
+{
+"id": "thinh",
+"x": 730,
+"pose": "ngoi_giay",
+"name": "LÊ VĂN THỊNH",
+"expr": "gian",
+"flip": true,
+"talk": true,
+"focus": true
+}
+],
+"card": {
+"type": "table",
+"title": "SỔ KHO BỐN CỘT",
+"cols": [
+"NGÀY",
+"NHẬP",
+"XUẤT",
+"CÒN"
+],
+"rows": [
+[
+"Mùng 1",
+40,
+0,
+40
+],
+[
+"Mùng 2",
+0,
+3,
+37
+]
+],
+"y": 560
+}
+},
+{
+"bg": "nguc_dem",
+"lantern": [
+540,
+980
+],
+"cast": [
+{
+"id": "khai",
+"name": "KHẢI",
+"x": 330,
+"pose": "ngoi_tay",
+"expr": "thuong",
+"talk": true,
+"focus": true
+},
+{
+"id": "thinh",
+"x": 730,
+"pose": "ngoi",
+"name": "LÊ VĂN THỊNH",
+"expr": "thuong",
+"flip": true
+}
+],
+"card": {
+"type": "paper",
+"title": "HAI BẢN SỔ",
+"lines": [
+"LÀNG GIỮ 1 BẢN",
+"CHÂU GIỮ 1 BẢN",
+"!CUỐI VỤ: ĐỐI CHIẾU"
+],
+"fs": 38,
+"y": 570,
+"stagger": 0.7
+}
+},
+{
+"bg": "nguc_dem",
+"lantern": [
+540,
+980
+],
+"cast": [
+{
+"id": "khai",
+"name": "KHẢI",
+"x": 330,
+"pose": "ngoi",
+"expr": "ngac"
+},
+{
+"id": "thinh",
+"x": 730,
+"pose": "ngoi_tay",
+"name": "LÊ VĂN THỊNH",
+"expr": "cuoi",
+"flip": true,
+"talk": true,
+"focus": true
+}
+]
+},
+{
+"bg": "nguc_dem",
+"label": "SUỐT ĐÊM",
+"lantern": [
+540,
+980
+],
+"cast": [
+{
+"id": "khai",
+"name": "KHẢI",
+"x": 540,
+"pose": "ngoi",
+"expr": "buon",
+"focus": true
+}
+],
+"cam": [
+[
+1.12,
+540,
+1080
+]
+]
+},
+{
+"bg": "nguc_dem",
+"lantern": [
+540,
+980
+],
+"cast": [
+{
+"id": "khai",
+"name": "KHẢI",
+"x": 540,
+"pose": "ngoi",
+"expr": "buon",
+"focus": true
+}
+],
+"card": {
+"type": "paper",
+"lines": [
+"BẢNG TÍNH ≠ CON NGƯỜI"
+],
+"fs": 44,
+"y": 600
+}
+},
+{
+"bg": "nguc_dem",
+"cast": [
+{
+"id": "khai",
+"name": "KHẢI",
+"x": 300,
+"pose": "ngoi",
+"expr": "thuong"
+},
+{
+"id": "haotruong",
+"x": 780,
+"name": "HÀO TRƯỞNG",
+"expr": "gian",
+"flip": true
+}
+],
+"baskets": [
+[
+540,
+150,
+"ĐẤU ĐỒNG",
+1
+]
+],
+"card": {
+"type": "choice",
+"a": "ĐẤU BẰNG ĐỒNG",
+"b": "LỜI HÀO TRƯỞNG",
+"fs": 36,
+"y": 580
+}
+},
+{
+"bg": "nguc_dem",
+"lantern": [
+540,
+980
+],
+"cast": [
+{
+"id": "khai",
+"name": "KHẢI",
+"x": 330,
+"pose": "ngoi",
+"expr": "thuong"
+},
+{
+"id": "thinh",
+"x": 730,
+"pose": "ngoi_tay",
+"name": "LÊ VĂN THỊNH",
+"expr": "thuong",
+"flip": true,
+"talk": true,
+"focus": true
+}
+]
+},
+{
+"bg": "nguc_dem",
+"lantern": [
+540,
+980
+],
+"cast": [
+{
+"id": "khai",
+"name": "KHẢI",
+"x": 330,
+"pose": "ngoi_tay",
+"expr": "gian",
+"talk": true,
+"focus": true
+},
+{
+"id": "thinh",
+"x": 730,
+"pose": "ngoi",
+"name": "LÊ VĂN THỊNH",
+"expr": "ngac",
+"flip": true
+}
+]
+},
+{
+"bg": "nguc_dem",
+"cast": [
+{
+"id": "khai",
+"name": "KHẢI",
+"x": 540,
+"pose": "ngoi_tay",
+"expr": "thuong",
+"talk": true
+}
+],
+"card": {
+"type": "table",
+"cols": [
+"LÀNG TÔI",
+"SỔ",
+"THẬT"
+],
+"rows": [
+[
+"Thóc nộp châu",
+"300 đấu",
+"270 đấu"
+]
+],
+"cw": [
+260,
+200,
+200
+],
+"hl": 0,
+"y": 600
+}
+},
+{
+"bg": "lang_song",
+"cast": [
+{
+"id": "tu",
+"x": 260,
+"s": 0.8,
+"pose": "di"
+},
+{
+"id": "tu",
+"x": 520,
+"s": 0.8,
+"pose": "di"
+},
+{
+"id": "tu",
+"x": 780,
+"s": 0.8,
+"pose": "di"
+}
+],
+"card": {
+"type": "paper",
+"lines": [
+"!HỤT 30 ĐẤU",
+"CẢ LÀNG GÁNH"
+],
+"fs": 46,
+"y": 580
+}
+},
+{
+"bg": "nguc_dem",
+"label": "GÓC BUỒNG",
+"cast": [
+{
+"id": "tu",
+"x": 160,
+"s": 0.62,
+"pose": "ngoi",
+"flip": true
+},
+{
+"id": "ongdo",
+"name": "ÔNG ĐỒ",
+"x": 520,
+"pose": "ngoi",
+"expr": "thuong",
+"focus": true
+},
+{
+"id": "tu",
+"x": 860,
+"s": 0.62,
+"pose": "ngoi",
+"flip": true
+}
+]
+},
+{
+"bg": "nguc_dem",
+"cast": [
+{
+"id": "ongdo",
+"name": "ÔNG ĐỒ",
+"x": 540,
+"pose": "ngoi_tay",
+"expr": "buon",
+"talk": true,
+"focus": true
+}
+],
+"cam": [
+[
+1.08,
+540,
+1040
+],
+[
+1.18,
+540,
+1080
+]
+]
+},
+{
+"bg": "nguc_dem",
+"cast": [
+{
+"id": "ongdo",
+"name": "ÔNG ĐỒ",
+"x": 300,
+"pose": "ngoi",
+"expr": "buon"
+}
+],
+"baskets": [
+[
+700,
+170,
+"ĐẤU HỤT",
+0.5
+]
+],
+"card": {
+"type": "paper",
+"lines": [
+"NỢ THUẾ",
+"!= PHẦN ĐẤU HỤT"
+],
+"fs": 44,
+"y": 590
+}
+},
+{
+"bg": "nguc_dem",
+"lantern": [
+540,
+980
+],
+"cast": [
+{
+"id": "ongdo",
+"name": "ÔNG ĐỒ",
+"x": 330,
+"pose": "ngoi",
+"expr": "buon"
+},
+{
+"id": "thinh",
+"x": 730,
+"pose": "ngoi",
+"name": "LÊ VĂN THỊNH",
+"expr": "buon",
+"flip": true,
+"focus": true,
+"look": -1
+}
+],
+"cam": [
+[
+1.0,
+540,
+960
+],
+[
+1.14,
+680,
+1080
+]
+]
+},
+{
+"bg": "nguc",
+"label": "GÀ GÁY",
+"cast": [
+{
+"id": "khai",
+"name": "KHẢI",
+"x": 330,
+"pose": "ngoi",
+"expr": "thuong"
+},
+{
+"id": "thinh",
+"x": 730,
+"pose": "giay",
+"name": "LÊ VĂN THỊNH",
+"expr": "thuong",
+"flip": true,
+"focus": true
+}
+]
+},
+{
+"bg": "nguc",
+"cast": [
+{
+"id": "thinh",
+"x": 560,
+"pose": "chi",
+"name": "LÊ VĂN THỊNH",
+"expr": "gian",
+"talk": true,
+"focus": true
+}
+]
+},
+{
+"bg": "kho",
+"baskets": [
+[
+230,
+170,
+"",
+1
+],
+[
+420,
+170,
+"",
+1
+],
+[
+610,
+170,
+"",
+0.9
+]
+],
+"cast": [
+{
+"id": "thinh",
+"x": 860,
+"pose": "chi",
+"name": "LÊ VĂN THỊNH",
+"expr": "gian",
+"talk": true,
+"flip": true,
+"focus": true
+}
+],
+"card": {
+"type": "banner",
+"text": "ĐẾM MỘT KHO THẬT",
+"fs": 40,
+"y": 566
+}
+},
+{
+"bg": "nguc",
+"cast": [
+{
+"id": "thinh",
+"x": 330,
+"pose": "chi",
+"name": "LÊ VĂN THỊNH",
+"expr": "thuong",
+"talk": true
+},
+{
+"id": "quan",
+"name": "QUAN COI NGỤC",
+"x": 720,
+"pose": "cui",
+"prop": "so",
+"expr": "so",
+"flip": true
+}
+]
+},
+{
+"bg": "nguc",
+"fg_bars": [
+640,
+1080
+],
+"cast": [
+{
+"id": "khai",
+"name": "KHẢI",
+"x": 320,
+"pose": "ngoi",
+"expr": "cuoi"
+},
+{
+"id": "quan",
+"name": "QUAN COI NGỤC",
+"x": 820,
+"pose": "dung",
+"expr": "thuong",
+"flip": true
+}
+]
+},
+{
+"bg": "nguc_sang",
+"cast": [
+{
+"id": "khai",
+"name": "KHẢI",
+"x": 540,
+"pose": "ngoi_than",
+"expr": "cuoi",
+"focus": true
+}
+],
+"cam": [
+[
+1.0,
+540,
+960
+],
+[
+1.15,
+560,
+1060
+]
+]
+},
+{
+"bg": "nguc_sang",
+"cast": [
+{
+"id": "khai",
+"name": "KHẢI",
+"x": 330,
+"pose": "ngoi",
+"expr": "thuong"
+},
+{
+"id": "ongdo",
+"name": "ÔNG ĐỒ",
+"x": 730,
+"pose": "ngoi",
+"expr": "thuong",
+"flip": true
+}
+],
+"card": {
+"type": "choice",
+"a": "TỰ DO CHO KHẢI",
+"b": "XOÁ NỢ ÔNG ĐỒ",
+"fs": 34,
+"y": 580
+}
+}
+],
+"mood": [
+"mo",
+"mo",
+"lang",
+"cang",
+"cang",
+"cang",
+"cang",
+"lang",
+"lang",
+"lang",
+"lang",
+"cang",
+"lang",
+"lang",
+"lang",
+"lang",
+"lang",
+"cang",
+"buon",
+"buon",
+"lang",
+"lang",
+"cang",
+"cang",
+"buon",
+"lang",
+"buon",
+"buon",
+"buon",
+"cang",
+"cang",
+"cang",
+"lang",
+"ket",
+"ket",
+"ket"
+],
+"voice_urls": [
+"tmdv/voice/t10/v00.mp3",
+"tmdv/voice/t10/v01.mp3",
+"tmdv/voice/t10/v02.mp3",
+"tmdv/voice/t10/v03.mp3",
+"tmdv/voice/t10/v04.mp3",
+"tmdv/voice/t10/v05.mp3",
+"tmdv/voice/t10/v06.mp3",
+"tmdv/voice/t10/v07.mp3",
+"tmdv/voice/t10/v08.mp3",
+"tmdv/voice/t10/v09.mp3",
+"tmdv/voice/t10/v10.mp3",
+"tmdv/voice/t10/v11.mp3",
+"tmdv/voice/t10/v12.mp3",
+"tmdv/voice/t10/v13.mp3",
+"tmdv/voice/t10/v14.mp3",
+"tmdv/voice/t10/v15.mp3",
+"tmdv/voice/t10/v16.mp3",
+"tmdv/voice/t10/v17.mp3",
+"tmdv/voice/t10/v18.mp3",
+"tmdv/voice/t10/v19.mp3",
+"tmdv/voice/t10/v20.mp3",
+"tmdv/voice/t10/v21.mp3",
+"tmdv/voice/t10/v22.mp3",
+"tmdv/voice/t10/v23.mp3",
+"tmdv/voice/t10/v24.mp3",
+"tmdv/voice/t10/v25.mp3",
+"tmdv/voice/t10/v26.mp3",
+"tmdv/voice/t10/v27.mp3",
+"tmdv/voice/t10/v28.mp3",
+"tmdv/voice/t10/v29.mp3",
+"tmdv/voice/t10/v30.mp3",
+"tmdv/voice/t10/v31.mp3",
+"tmdv/voice/t10/v32.mp3",
+"tmdv/voice/t10/v33.mp3",
+"tmdv/voice/t10/v34.mp3",
+"tmdv/voice/t10/v35.mp3"
+],
+"pauses": [
+0.45,
+0.7,
+0.45,
+0.7,
+0.45,
+0.45,
+0.7,
+0.45,
+0.45,
+0.45,
+0.7,
+0.85,
+0.45,
+0.85,
+0.45,
+0.85,
+0.45,
+0.85,
+0.45,
+0.45,
+1.2,
+0.45,
+0.45,
+0.45,
+0.7,
+0.45,
+0.45,
+0.45,
+0.7,
+0.45,
+0.45,
+0.45,
+0.45,
+0.7,
+0.45,
+0
+]
+}
