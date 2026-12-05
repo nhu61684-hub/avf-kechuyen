@@ -66,10 +66,10 @@ def floor_straw(d, rng, y0, base, n=140):
 
 def bg_nguc(night=False, window=True):
     rng = np.random.default_rng(7)
-    wall = (118, 88, 56) if not night else (64, 66, 74)
+    wall = (118, 88, 56) if not night else (76, 66, 58)
     im = Image.new('RGB', (W, H), wall)
     d = ImageDraw.Draw(im)
-    noise_strokes(d, rng, (0, 230, W, FLOOR - 20), mix(wall, (60, 40, 25), .35) if not night else (52, 54, 62), 70, 30, 110, 4)
+    noise_strokes(d, rng, (0, 230, W, FLOOR - 20), mix(wall, (40, 28, 18), .35), 70, 30, 110, 4)
     # xà trên
     d.rectangle([0, 0, W, 170], fill=mix(wall, (30, 20, 12), .55))
     d.rectangle([0, 170, W, 196], fill=mix(wall, (30, 20, 12), .35))
@@ -78,7 +78,7 @@ def bg_nguc(night=False, window=True):
     for x in (0, W - 26):
         d.rectangle([x, 196, x + 26, FLOOR], fill=mix(wall, (30, 20, 12), .45))
     # sàn
-    fl = (96, 70, 42) if not night else (50, 52, 58)
+    fl = (96, 70, 42) if not night else (60, 50, 42)
     d.rectangle([0, FLOOR, W, H], fill=fl)
     d.line([(0, FLOOR), (W, FLOOR)], fill=mix(fl, (20, 14, 8), .5), width=5)
     floor_straw(d, rng, FLOOR, fl, 160)
@@ -307,8 +307,8 @@ def get_bg(name):
 LOOKS = {
     'khai':   dict(robe=(124, 84, 44), belt=(214, 170, 70), pants=(52, 44, 36), leg='soc', hair='ngan', skin=(238, 196, 150)),
     'khai2026': dict(robe=(44, 84, 156), belt=(30, 30, 36), pants=(40, 44, 56), leg='soc', hair='ngan', skin=(238, 196, 150)),
-    'thinh':  dict(robe=(36, 66, 112), belt=(236, 236, 226), pants=(30, 34, 46), leg='dai', hair='khan', skin=(234, 194, 150), long=True),
-    'quan':   dict(robe=(46, 74, 120), belt=(214, 170, 70), pants=(30, 34, 46), leg='dai', hair='mu', skin=(226, 184, 140), long=True),
+    'thinh':  dict(robe=(30, 46, 84), belt=(236, 236, 226), pants=(24, 28, 40), leg='dai', hair='mu', skin=(230, 190, 146), long=True, ria=True, longface=True, tall=1.1),
+    'quan':   dict(robe=(38, 58, 98), belt=(214, 170, 70), pants=(30, 34, 46), leg='dai', hair='mu', skin=(226, 184, 140), long=True, ria=True),
     'linh':   dict(robe=(110, 66, 40), belt=(60, 40, 26), pants=(46, 36, 28), leg='soc', hair='do', skin=(224, 176, 128)),
     'ongdo':  dict(robe=(122, 126, 118), belt=(60, 110, 90), pants=(60, 62, 58), leg='dai', hair='mu_xam', skin=(232, 192, 150), beard=True, long=True),
     'tu':     dict(robe=(120, 106, 88), belt=(80, 66, 50), pants=(70, 60, 50), leg='dai', hair='bui', skin=(222, 180, 136)),
@@ -446,7 +446,7 @@ def name_board(d, text, cx, ytop, s=1.0):
 def draw_char(im, c, t, talking=False):
     """c: {id, x, y?, s, pose, expr, name, prop, flip, arm}"""
     L = LOOKS.get(c.get('id', 'tu'), LOOKS['tu'])
-    s = float(c.get('s', 1.0))
+    s = float(c.get('s', 1.0)) * L.get('tall', 1.0)
     x = float(c.get('x', 540)) + float(c.get('dx', 0)) * min(1.0, t / 0.8)
     yf = float(c.get('y', FOOT))
     pose = c.get('pose', 'dung')
@@ -499,7 +499,7 @@ def draw_char(im, c, t, talking=False):
     sh_y = neck + 24 * s
     sh_b = (x - 50 * s * flip, sh_y)
     sh_f = (x + 50 * s * flip, sh_y)
-    arm = c.get('arm') or {'ngoi_giay': 'giay', 'ngoi_than': 'than', 'chi': 'chi', 'gio': 'gio', 'cam': 'cam', 'ngoi_tay': 'gio'}.get(pose, 'thong')
+    arm = c.get('arm') or {'ngoi_giay': 'giay', 'ngoi_than': 'than', 'giay': 'giay', 'than': 'than', 'chi': 'chi', 'gio': 'gio', 'cam': 'cam', 'ngoi_tay': 'gio'}.get(pose, 'thong')
     if pose == 'chao':
         arm = 'chao'
     robe = L['robe']
@@ -508,7 +508,8 @@ def draw_char(im, c, t, talking=False):
     hb = (sh_b[0] - 20 * s * flip, sh_y + 170 * s)
     if arm == 'chao':
         eb = (x - 10 * s * flip, sh_y + 80 * s); hb = (x + 20 * s * flip, sh_y + 110 * s)
-    limb(d, sh_b, eb, 30 * s, dk); limb(d, eb, hb, 28 * s, dk); hand(d, hb, s, L['skin'])
+    limb(d, sh_b, eb, 30 * s, dk); limb(d, eb, hb, 28 * s, dk)
+    hand(d, hb, s, (60, 50, 44) if c.get('ink') else L['skin'])
     # thân
     bot = (yf - 30 * s) if (L.get('long') and not sit) else hip + 10 * s
     if sit:
@@ -523,9 +524,16 @@ def draw_char(im, c, t, talking=False):
         d.line([(x, by + 12 * s), (x, bot)], fill=mix(robe, (0, 0, 0), .2), width=max(2, int(4 * s)))
     # đầu
     d.rectangle([x - 12 * s, neck - 14 * s, x + 12 * s, neck + 6 * s], fill=L['skin'])
-    ol(d, 'ellipse', [hc[0] - hr, hc[1] - hr, hc[0] + hr, hc[1] + hr], L['skin'])
+    if L.get('longface'):
+        ol(d, 'ellipse', [hc[0] - hr * .9, hc[1] - hr, hc[0] + hr * .9, hc[1] + hr * 1.1], L['skin'])
+    else:
+        ol(d, 'ellipse', [hc[0] - hr, hc[1] - hr, hc[0] + hr, hc[1] + hr], L['skin'])
     hair_draw(d, L['hair'], hc[0], hc[1], hr, s)
     face(d, hc[0], hc[1], hr, s, c.get('expr', 'thuong'), mouth, blink, look=c.get('look', 0))
+    if L.get('ria'):
+        my = hc[1] + .36 * hr
+        d.arc([hc[0] - 24 * s, my - 6 * s, hc[0] - 2 * s, my + 10 * s], 200, 340, fill=INK, width=max(3, int(4 * s)))
+        d.arc([hc[0] + 2 * s, my - 6 * s, hc[0] + 24 * s, my + 10 * s], 200, 340, fill=INK, width=max(3, int(4 * s)))
     if L.get('beard'):
         d.polygon([(hc[0] - 18 * s, hc[1] + .62 * hr), (hc[0] + 18 * s, hc[1] + .62 * hr), (hc[0] + 4 * s, hc[1] + hr + 40 * s), (hc[0] - 2 * s, hc[1] + hr + 46 * s)],
                   fill=(244, 244, 240), outline=INK)
@@ -551,7 +559,17 @@ def draw_char(im, c, t, talking=False):
     limb(d, sh_f, ef, 30 * s, robe); limb(d, ef, hf, 28 * s, robe)
     if pk and pk not in ('giao',):
         prop_draw(d, pk, (hf[0] + 14 * s * flip, hf[1] - 4 * s), s * float(c.get('ps', 1.0)), t)
-    hand(d, hf, s, L['skin'])
+    hand(d, hf, s, (60, 50, 44) if c.get('ink') else L['skin'])
+    if c.get('ganh'):
+        y0 = sh_y - 6 * s
+        d.line([(x - 150 * s, y0 + 10 * s), (x + 150 * s, y0 - 10 * s)], fill=INK, width=int(14 * s))
+        d.line([(x - 150 * s, y0 + 10 * s), (x + 150 * s, y0 - 10 * s)], fill=(150, 110, 60), width=int(8 * s))
+        for sx, yy in ((-1, y0 + 10 * s), (1, y0 - 10 * s)):
+            bx = x + sx * 140 * s
+            d.line([(bx, yy), (bx - 26 * s, yy + 120 * s)], fill=INK, width=3)
+            d.line([(bx, yy), (bx + 26 * s, yy + 120 * s)], fill=INK, width=3)
+            d.chord([bx - 44 * s, yy + 96 * s, bx + 44 * s, yy + 180 * s], 0, 180, fill=(170, 110, 50), outline=INK, width=4)
+            d.chord([bx - 40 * s, yy + 104 * s, bx + 40 * s, yy + 128 * s], 180, 360, fill=(222, 178, 70), outline=INK, width=2)
     if pk == 'giao':
         prop_draw(d, 'giao', hf, s, t)
     if bow:
@@ -676,14 +694,20 @@ def card_draw(im, cd, t):
 
 def baskets(d, items):
     """items: [[x, w, nhãn, đầy 0..1]] – thúng/đấu đặt trên sàn."""
-    f = font(24, 'ExtraBold')
+    f = font(30, 'ExtraBold')
     for x, w, lab, full in items:
         y1 = FOOT - 4
         h = w * .78
-        d.polygon([(x - w / 2, y1 - h), (x + w / 2, y1 - h), (x + w / 2 - 14, y1), (x - w / 2 + 14, y1)], fill=(150, 92, 40), outline=INK, width=5)
-        for k in range(1, 4):
-            yy = y1 - h + k * h / 4
-            d.line([(x - w / 2 + 6, yy), (x + w / 2 - 6, yy)], fill=(110, 66, 30), width=3)
+        dong = 'ĐỒNG' in str(lab).upper()
+        body = (196, 120, 52) if dong else (150, 92, 40)
+        d.polygon([(x - w / 2, y1 - h), (x + w / 2, y1 - h), (x + w / 2 - 14, y1), (x - w / 2 + 14, y1)], fill=body, outline=INK, width=5)
+        if dong:
+            d.polygon([(x - w / 2 + 20, y1 - h + 10), (x - w / 2 + 44, y1 - h + 10), (x - w / 2 + 50, y1 - 10), (x - w / 2 + 30, y1 - 10)], fill=(240, 190, 120))
+            d.rectangle([x - w / 2 - 6, y1 - h - 4, x + w / 2 + 6, y1 - h + 8], fill=(150, 86, 30), outline=INK, width=3)
+        else:
+            for k in range(1, 4):
+                yy = y1 - h + k * h / 4
+                d.line([(x - w / 2 + 6, yy), (x + w / 2 - 6, yy)], fill=(110, 66, 30), width=3)
         d.chord([x - w / 2 + 8, y1 - h - 26 * full, x + w / 2 - 8, y1 - h + 18], 180, 360, fill=(222, 178, 70), outline=INK, width=3)
         if lab:
             tw = d.textlength(lab, font=f)
@@ -1048,6 +1072,11 @@ def main():
         im = get_bg(bgn).copy()
         lt = tt - starts[i] + 0.3
         d = ImageDraw.Draw(im)
+        if sh.get('mat'):
+            d.polygon([(150, FOOT + 4), (930, FOOT + 4), (980, FOOT + 70), (100, FOOT + 70)], fill=(196, 164, 96), outline=INK)
+            for k in range(1, 14):
+                xx = 150 + k * 56
+                d.line([(xx, FOOT + 6), (xx + 4 * (k - 7), FOOT + 68)], fill=(160, 126, 66), width=3)
         if sh.get('baskets'):
             baskets(d, sh['baskets'])
         if sh.get('board'):
@@ -1079,7 +1108,7 @@ def main():
                 xx = (x - tt * 260) % W
                 d.line([(xx, yy), (xx - 10, yy + L)], fill=(200, 208, 220), width=2)
         if bgn.endswith('dem'):
-            im = Image.blend(im, Image.new('RGB', (W, H), (20, 24, 40)), 0.08)
+            im = Image.blend(im, Image.new('RGB', (W, H), (26, 26, 34)), 0.14)
         elif bgn == 'nguc_sang':
             im = Image.blend(im, Image.new('RGB', (W, H), (255, 236, 200)), 0.08)
         return im, focus
@@ -1110,7 +1139,7 @@ def main():
         if tt >= end_at:
             base = shot_frame(n - 1, end_at - 0.01)
             a = min(1.0, (tt - end_at) / 0.5)
-            im = Image.blend(base, Image.new('RGB', (W, H), (22, 14, 10)), 0.86 * a)
+            im = Image.blend(base, Image.new('RGB', (W, H), (36, 16, 12)), 0.9 * a)
             hd = head.copy(); hd.putalpha(hd.getchannel('A').point(lambda v: int(v * (1 - 0.82 * a))))
             im.paste(hd, (0, 0), hd)
             d = ImageDraw.Draw(im)
