@@ -1,0 +1,63 @@
+name: lt
+# Liên Thiên – Xuyên không (máy lt/lt.py, viết lại 05/12/2026).
+# n8n/Claude dispatch {job_id, kb, voice_json}. Kết quả: release ent-<job_id> gồm out.mp4 + qc.jpg + qc.json.
+on:
+  workflow_dispatch:
+    inputs:
+      job_id:
+        description: "ma job (vd lt-xklh7)"
+        required: true
+      kb:
+        description: "duong dan kich ban trong repo (vd lt/kb/t07.json)"
+        required: true
+      voice_json:
+        description: "JSON W87 {voice_urls,pauses,texts,sents} (chuoi)"
+        required: true
+
+permissions:
+  contents: write
+
+concurrency:
+  group: lt-${{ github.event.inputs.job_id }}
+  cancel-in-progress: false
+
+jobs:
+  dung:
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@v4
+      - name: Cai cong cu
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg fonts-liberation >/dev/null
+          pip install -q pillow numpy
+          mkdir -p lt/fonts
+          for f in FiraSans-SemiBold FiraSans-Bold FiraSans-ExtraBold FiraSans-Black; do
+            [ -f lt/fonts/$f.ttf ] || curl -sfL -o lt/fonts/$f.ttf "https://raw.githubusercontent.com/google/fonts/main/ofl/firasans/$f.ttf"
+          done
+          cp /usr/share/fonts/truetype/liberation/LiberationMono-Bold.ttf lt/fonts/ 2>/dev/null || true
+      - name: Lay giong (khong in ra log)
+        run: jq -r '.inputs.voice_json' "$GITHUB_EVENT_PATH" > /tmp/voice.json
+      - name: Dung video
+        env:
+          KB: ${{ github.event.inputs.kb }}
+          VOICE_JSON: /tmp/voice.json
+          OUT_DIR: out
+          WORK_DIR: /tmp/work
+        run: python3 lt/lt.py 2>&1 | grep -v '^frame' || exit 1
+      - name: So do
+        run: |
+          D=$(ffprobe -v error -show_entries format=duration -of csv=p=0 out/out.mp4)
+          A=$(ffprobe -v error -select_streams a -show_entries stream=index -of csv=p=0 out/out.mp4 | wc -l)
+          L=$(ffmpeg -i out/out.mp4 -af ebur128 -f null - 2>&1 | grep -E '^\s+I:' | tail -1 | awk '{print $2}')
+          echo "{\"duration\": $D, \"audio_streams\": $A, \"lufs\": ${L:-0}}" > out/qc.json
+          cat out/qc.json
+          python3 -c "import json,sys; d=json.load(open('out/qc.json'))['duration']; sys.exit(1 if d>170 else 0)"
+      - name: Dua len release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          JOB: ${{ github.event.inputs.job_id }}
+        run: |
+          gh release delete "ent-$JOB" --yes --cleanup-tag 2>/dev/null || true
+          gh release create "ent-$JOB" out/out.mp4 out/qc.jpg out/qc.json --title "ent-$JOB" --notes "Lien Thien $JOB"
