@@ -64,7 +64,7 @@ def X(who, **kw):
 # ------------------------------------------------------------------ PHẦN 1
 P1 = [
     ("Hai vợ chồng tử vong ngay trong nhà mình lúc nửa đêm, và kẻ gây án lọt vào qua một cánh cửa không có then cài.",
-     dict(bg='nha_ngoai', cast=[c(KL, x=260, act='flee', to_x=1300)], mood='mo', cam='wide')),
+     dict(bg='nha_ngoai', cast=[c(KL, x=780, act='sneak>look', **{'from': 260})], mood='mo', cam='wide')),
     ("Mở hồ sơ ra, mình làm thám tử với các bạn.",
      dict(type='insert', prop='ho_so', ev='HỒ SƠ VỤ ÁN', tag1='HƯNG YÊN • 2018', mood='mo')),
     ("Thành phố Hưng Yên, khoảng 0 giờ, rạng sáng ngày 17 tháng 8 năm 2018.",
