@@ -737,24 +737,34 @@ def header(spec):
     return lay
 
 
-def label_box(text, big=False):
-    lay = Image.new('RGBA', (W, 300), (0, 0, 0, 0))
+def label_box(text, big=False, ep=None):
+    lay = Image.new('RGBA', (W, 440 if ep else 300), (0, 0, 0, 0))
     d = ImageDraw.Draw(lay)
     if big:
-        f = font(74, 'ExtraBold')
+        f = font(58 if ep else 74, 'ExtraBold')
+        lim = 940 if ep else 820
         words = text.split()
         lines, cur = [], []
         for w_ in words:
-            if cur and d.textlength(' '.join(cur + [w_]), font=f) > 820:
+            if cur and d.textlength(' '.join(cur + [w_]), font=f) > lim:
                 lines.append(' '.join(cur)); cur = [w_]
             else:
                 cur.append(w_)
         lines.append(' '.join(cur))
-        bh = len(lines) * 88 + 46
+        # 06/12 chu chot: bia (khung dau) ghi TO chu "TAP N" de nguoi xem biet tap may
+        top = 0
+        if ep:
+            fe = font(118, 'ExtraBold')
+            top = 128
+        lh = 72 if ep else 88
+        bh = len(lines) * lh + 46 + top
         d.rounded_rectangle([46, 20, W - 46, 20 + bh], radius=16, fill=(244, 242, 236, 255), outline=(22, 20, 18, 255), width=6)
+        if ep:
+            tw = d.textlength(ep, font=fe)
+            d.text((540 - tw / 2, 28), ep, font=fe, fill=(178, 34, 28))
         for i, l in enumerate(lines):
             tw = d.textlength(l, font=f)
-            d.text((540 - tw / 2, 40 + i * 88), l, font=f, fill=(20, 18, 16))
+            d.text((540 - tw / 2, 40 + top + i * lh), l, font=f, fill=(20, 18, 16))
         return lay, 466
     long = len(text) > 16
     f = font(36 if long else 46, 'ExtraBold')
@@ -1043,7 +1053,10 @@ def main():
     vig = make_vignette()
     sub = Sub()
     hook = spec.get('hook_box')
-    hook_lay = label_box(hook, big=True) if hook else None
+    hook_ep = spec.get('hook_ep')
+    if hook_ep is None and spec.get('ep_label', '').upper().startswith('TẬP'):
+        hook_ep = spec['ep_label'].split('·')[0].strip()   # 'TẬP 10 · LÊ VĂN THỊNH' -> 'TẬP 10'
+    hook_lay = label_box(hook, big=True, ep=hook_ep or None) if hook else None
     hook_until = n
     for i in range(1, n):
         if shots[i].get('label'):
