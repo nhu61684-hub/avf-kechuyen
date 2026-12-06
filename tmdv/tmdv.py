@@ -1084,6 +1084,8 @@ def main():
         sh = shots[i]
         bgn = sh.get('bg', 'nguc')
         im = get_bg(bgn).copy()
+        if sh.get('night'):
+            im = Image.blend(im, Image.new('RGB', (W, H), (20, 22, 36)), 0.45)
         lt = tt - starts[i] + 0.3
         d = ImageDraw.Draw(im)
         if sh.get('mat'):
@@ -1108,6 +1110,29 @@ def main():
             ImageDraw.Draw(glow).ellipse([lx - 260, ly - 220, lx + 260, ly + 300], fill=int(90 + 10 * math.sin(tt * 9)))
             glow = glow.filter(ImageFilter.GaussianBlur(70))
             im = Image.composite(Image.new('RGB', (W, H), (255, 170, 80)), im, glow)
+        if sh.get('fire'):
+            # 06/12: lửa cháy (chỉ là hình, nhấp nháy) – [[x, y_đáy, cỡ], ...]
+            glow = Image.new('L', (W, H), 0)
+            gd = ImageDraw.Draw(glow)
+            for (fx, fy, fs) in sh['fire']:
+                gd.ellipse([fx - 300 * fs, fy - 420 * fs, fx + 300 * fs, fy + 120 * fs], fill=int(120 + 25 * math.sin(tt * 13 + fx)))
+            glow = glow.filter(ImageFilter.GaussianBlur(80))
+            im = Image.composite(Image.new('RGB', (W, H), (255, 120, 40)), im, glow)
+            fd = ImageDraw.Draw(im)
+            for (fx, fy, fs) in sh['fire']:
+                for k2, (col, sc) in enumerate([((214, 60, 24), 1.0), ((246, 140, 36), .7), ((255, 222, 110), .42)]):
+                    pts = []
+                    for a in range(9):
+                        u = a / 8
+                        wob = math.sin(tt * 11 + a * 1.7 + fx * .01 + k2) * 18 * fs
+                        hh = (230 + 70 * math.sin(tt * 7 + a * 2.3 + fx)) * fs * sc * (1 - abs(u - .5) * 1.6)
+                        pts.append((fx + (u - .5) * 220 * fs * sc + wob, fy - max(hh, 20 * fs)))
+                    pts += [(fx + 110 * fs * sc, fy), (fx - 110 * fs * sc, fy)]
+                    fd.polygon(pts, fill=col)
+                for k3 in range(4):
+                    sy = (fy - 300 * fs - ((tt * 90 + k3 * 70) % 280) * fs)
+                    r = (30 + k3 * 12) * fs
+                    fd.ellipse([fx - r + 20 * math.sin(tt + k3), sy - r, fx + r + 20 * math.sin(tt + k3), sy + r], fill=(70, 64, 62))
         if sh.get('fg_bars'):
             b = sh['fg_bars']
             lay = bars_layer(b[0], b[1], bgn.endswith('dem'))
@@ -1123,6 +1148,7 @@ def main():
                 d.line([(xx, yy), (xx - 10, yy + L)], fill=(200, 208, 220), width=2)
         if bgn.endswith('dem'):
             im = Image.blend(im, Image.new('RGB', (W, H), (26, 26, 34)), 0.14)
+
         elif bgn == 'nguc_sang':
             im = Image.blend(im, Image.new('RGB', (W, H), (255, 236, 200)), 0.08)
         return im, focus
