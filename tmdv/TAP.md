@@ -6,6 +6,7 @@ Dàn ý 120 chương / 8 hồi (1075–1085): Claude Doc https://claude.ai/artif
 ## 1. Luật dạng
 - Ngôi thứ nhất (Khải, "tôi"). Giọng EverAI Nhật Khoa qua W87, speed 0.9, comma:false, MỘT tông (không `{cao}` `{hạ}` `{nhấn}`), chỉ `[nghỉ 1.2]` sau câu hỏi người xem.
 - ⭐ LUẬT HOOK (chủ chốt 05/12 03:13): câu 1–2 nhắc tiền đề xuyên không (người năm 2026 trượt/chết đuối ở sông Cầu, tỉnh dậy năm 1075) – viết mới mỗi tập; câu 3 tóm tập trước 1 câu; rồi vào tập mới. Hình mở: sông mưa 2026 (bg `song_mua`, nhân vật `khai2026` cầm điện thoại) → bãi sông 1075 (`lang_song`). Hộp chữ to "XUYÊN KHÔNG VỀ NĂM 1075" (hook_box) hiện tới khi có nhãn cảnh đầu tiên. Dòng 1 caption / bìa có "xuyên không" hoặc "2026 → 1075".
+- ⭐ BÌA GHI TO SỐ TẬP (chủ chốt 06/12 14:39): hộp hook ở khung đầu có dòng đỏ to "TẬP N" phía trên, dưới là "XUYÊN KHÔNG VỀ NĂM 1075" 1 dòng. Máy dựng tự lấy "TẬP N" từ `ep_label` (hoặc spec `hook_ep`). Lý do: TikTok lấy khung đầu làm bìa, các tập trông giống hệt nhau.
 - 30–45 câu, ~1:50–2:20, câu 6–16 từ, 1 câu = 1 ý = 1 hình; thứ gì nhắc trong lời phải thấy trên hình.
 - Có 1 điểm chọn hỏi người xem (thẻ `choice` + `[nghỉ 1.2]`), cú lật gần cuối, câu kết gọi lại chi tiết mở đầu, câu cuối là câu hỏi kéo bình luận.
 - Màn kết: "TẬP N+1: <TÊN>" + nút vàng "THEO DÕI CHIẾN SỬ KÝ" + "Hoạt hình minh hoạ, giản lược" (giống tập 1–9).
