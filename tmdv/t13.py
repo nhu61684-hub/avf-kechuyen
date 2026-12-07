@@ -41,18 +41,13 @@ TRO = 'kho'   # nhà trọ cạnh bến: dùng nền kho + đèn
 # (câu, cảnh, nhạc)
 S = [
     # --- HOOK xuyên không
-    ("Tôi là kỹ sư năm 2026, ngã xuống sông Cầu ngay trước di tích phòng tuyến Như Nguyệt.",
+    ("Tôi từ năm 2026 rơi về năm 1075, và sáng nay phải trả lời một ông quan có thể giết mình.",
      dict(bg='song_mua', rain=True, cast=[dict(id='khai2026', name='KHẢI', x=330, pose='gio', prop='dt', ps=1, expr='so', talk=True)],
-          cam=[[1.0, 540, 960], [1.12, 420, 1060]]), 'mo'),
-    ("Tỉnh dậy, tôi đã ở năm 1075, gần một nghìn năm về trước.",
-     dict(bg='lang_song', cast=[K(x=420, pose='ngoi', expr='ngac', talk=True)], cam=[[1.08, 470, 1060], [1.0, 540, 960]]), 'mo'),
+          cam=[[1.0, 540, 960], [1.1, 420, 1040]]), 'mo'),
     # --- tóm tập trước
-    ("Tập trước, tôi bắt được thủ kho lấy trộm muối, trong người hắn có thẻ gỗ khắc chữ Đỗ.",
-     dict(bg='lang_song', label='TẬP TRƯỚC', cast=[TK(x=540, pose='ngoi', expr='so')],
-          card=dict(type='paper', title='THẺ GỖ', lines=['HỌ ĐỖ'], fs=50, y=590, delay=1.0)), 'cang'),
-    ("Ông Túc xử thủ kho thật nhanh, rồi mời tôi về làm dưới trướng ông.",
-     dict(bg='kho', cast=[K(x=330, pose='dung', expr='so'), TC(x=740, pose='chi', expr='cuoi', talk=True, flip=True, focus=True)],
-          card=dict(type='banner', text='HẠN: SÁNG MAI', fs=44, y=566)), 'cang'),
+    ("Đêm qua, quan thuế Đỗ Minh Túc mời tôi về dưới trướng, đổi lại tôi im lặng về ba trăm thăng muối.",
+     dict(bg='kho', label='TẬP TRƯỚC', cast=[K(x=330, pose='dung', expr='so'), TC(x=740, pose='chi', expr='cuoi', talk=True, flip=True, focus=True)],
+          card=dict(type='banner', text='HẠN: SÁNG NAY', fs=44, y=566)), 'cang'),
     # --- sáng: trả lời
     ("Sáng hôm sau, tôi đến gặp ông ở nhà khách cạnh kho muối.",
      dict(bg='cung', label='SÁNG HÔM SAU', cast=[K(x=300, pose='di', expr='thuong'), TC(x=760, pose='ngoi', expr='cuoi', flip=True)]), 'lang'),
@@ -66,6 +61,9 @@ S = [
     ("Tôi nói, tôi đếm cho triều đình, không đếm cho riêng nhà nào.",
      dict(bg='cung', cast=[K(x=380, pose='chi', expr='gian', talk=True, focus=True), TC(x=780, pose='ngoi', expr='cuoi', flip=True)],
           card=dict(type='banner', text='ĐẾM CHO TRIỀU ĐÌNH', fs=40, y=566)), 'cang'),
+    ("Một cuốn sổ chỉ có giá khi người giữ sổ không thuộc về ai.",
+     dict(bg='cung', cast=[K(x=540, pose='cam', prop='so', expr='gian', focus=True)],
+          card=dict(type='banner', text='SỔ KHÔNG THUỘC VỀ AI', fs=40, y=566)), 'cang'),
     ("Sổ đối chiếu kho muối, Ngọc Anh đã chép làm hai bản.",
      dict(bg='kho', cast=[NA(x=540, pose='ngoi_giay', expr='thuong', focus=True)],
           card=dict(type='paper', lines=['SỔ ĐỐI CHIẾU', 'BẢN 1 · BẢN 2'], fs=42, y=590)), 'lang'),
@@ -93,6 +91,8 @@ S = [
      dict(bg='lang_song', cast=[K(x=330, pose='chi', expr='cuoi', talk=True, focus=True), NA(x=740, pose='dung', expr='ngac', flip=True)]), 'lang'),
     ("Cô quay mặt đi, không trả lời, nhưng khoé miệng hơi cười.",
      dict(bg='lang_song', cast=[NA(x=540, pose='dung', expr='cuoi', flip=True, focus=True)]), 'lang'),
+    ("Cô lớn lên ở kinh thành, cô biết người ngay thẳng ở đây thường không sống lâu.",
+     dict(bg='lang_song', cast=[NA(x=540, pose='dung', expr='buon', focus=True)]), 'buon'),
     ("Ông Hổ đi sau, nói một câu ngắn.",
      dict(bg='lang_song', cast=[HO(x=540, pose='di', prop='giao', expr='thuong', focus=True)]), 'lang'),
     ("Từ chối người họ Đỗ thì đêm nay đừng ngủ say.",
@@ -144,6 +144,8 @@ S = [
           card=dict(type='paper', lines=['GỌI HỔ ĐI', 'CHÈN CỬA', '!CHÂM LỬA'], fs=40, y=570, stagger=0.6)), 'cang'),
     ("Đây không phải tai nạn.",
      dict(bg='lang_song', night=True, cast=[K(x=540, pose='dung', expr='gian', focus=True)], cam=[[1.2, 540, 1060]]), 'cang'),
+    ("Lửa không cần bằng chứng, nó chỉ cần một đêm hanh khô và một kẻ biết im lặng.",
+     dict(bg='lang_song', night=True, fire=[[760, 860, .3]], cast=[K(x=420, pose='dung', expr='buon', focus=True)]), 'buon'),
     ("Nhưng tôi không có một bằng chứng nào chỉ về họ Đỗ.",
      dict(bg='lang_song', night=True, cast=[K(x=540, pose='ngoi', expr='buon', focus=True)]), 'buon'),
     ("Nếu là bạn, bạn đi kiện ông Túc ngay, hay im lặng chờ thời?",
@@ -169,9 +171,9 @@ S = [
           card=dict(type='banner', text='THÁI ÚY CHO GỌI', fs=46, y=566)), 'cang'),
     ("Năm 1075, chức Thái úy là của Lý Thường Kiệt.",
      dict(bg='cung', cast=[], card=dict(type='banner', text='THÁI ÚY LÝ THƯỜNG KIỆT', fs=40, y=566)), 'cang'),
-    ("Ở năm 2026, tôi đứng trước di tích phòng tuyến của ông trên sông Cầu, rồi trượt chân ngã xuống.",
-     dict(bg='song_mua', rain=True, cast=[dict(id='khai2026', name='KHẢI', x=540, pose='dung', prop='dt', ps=1, expr='ngac', focus=True)],
-          card=dict(type='banner', text='DI TÍCH NHƯ NGUYỆT · 2026', fs=36, y=566)), 'mo'),
+    ("Một vị Thái úy cho người đi gọi kẻ đếm muối, chuyện ấy không hề bình thường.",
+     dict(bg='cung', cast=[K(x=540, pose='dung', prop='so', expr='so', focus=True)],
+          card=dict(type='paper', lines=['THÁI ÚY', '↓', 'KẺ ĐẾM MUỐI?'], fs=40, y=570)), 'cang'),
     ("Giờ người đó cho gọi tôi.",
      dict(bg='lang_song', cast=[K(x=540, pose='dung', expr='ngac', focus=True)], cam=[[1.0, 540, 960], [1.2, 540, 1060]]), 'cang'),
     ("Ngọc Anh chạy tới, nhét vào tay tôi nắm xôi còn nóng.",
@@ -182,14 +184,14 @@ S = [
     # --- kết
     ("Tôi trèo lên lưng ngựa sau quân hầu, bỏ lại nhà trọ còn bốc khói.",
      dict(bg='lang_song', fire=[[860, 860, .35]], cast=[K(x=380, pose='di', prop='so', expr='thuong'), dict(id='linh', name='QUÂN HẦU', x=600, pose='di', expr='thuong')]), 'ket'),
-    ("Kỹ sư năm 2026 như tôi vừa nói chữ không với một ông quan, và suýt mất mạng vì chữ ấy.",
+    ("Tôi vừa nói chữ không với một ông quan, và suýt mất mạng vì chữ ấy.",
      dict(bg='lang_song', cast=[K(x=540, pose='dung', prop='so', expr='thuong', focus=True)], cam=[[1.0, 540, 960], [1.15, 540, 1060]]), 'ket'),
     ("Bạn đoán Thái úy gọi tôi đến để thưởng, hay để hỏi tội?",
      dict(bg='cung', cast=[K(x=540, pose='dung', expr='thuong', s=.85)],
           card=dict(type='choice', a='ĐỂ THƯỞNG', b='ĐỂ HỎI TỘI', fs=40, y=580)), 'ket'),
 ]
 
-PARA_STARTS = ('Tập trước', 'Sáng hôm sau', 'Ra khỏi cửa', 'Tối đó', 'Rồi tôi ngửi', 'Sau hiên nhà', 'Trời vừa hửng',
+PARA_STARTS = ('Đêm qua, quan thuế', 'Sáng hôm sau', 'Ra khỏi cửa', 'Tối đó', 'Rồi tôi ngửi', 'Sau hiên nhà', 'Trời vừa hửng',
                'Tôi trèo lên')
 CHOICE_STARTS = ('Nếu là bạn',)
 PARA_BREAK_BEFORE = {i for i, (s, _, _) in enumerate(S) if s.startswith(PARA_STARTS)}
