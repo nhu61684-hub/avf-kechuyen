@@ -7,6 +7,7 @@ Dàn ý 120 chương / 8 hồi (1075–1085): Claude Doc https://claude.ai/artif
 - Ngôi thứ nhất (Khải, "tôi"). Giọng EverAI Nhật Khoa qua W87, speed 0.9, comma:false, MỘT tông (không `{cao}` `{hạ}` `{nhấn}`), chỉ `[nghỉ 1.2]` sau câu hỏi người xem.
 - ⭐ LUẬT HOOK (chủ chốt 05/12 03:13): câu 1–2 nhắc tiền đề xuyên không (người năm 2026 trượt/chết đuối ở sông Cầu, tỉnh dậy năm 1075) – viết mới mỗi tập; câu 3 tóm tập trước 1 câu; rồi vào tập mới. Hình mở: sông mưa 2026 (bg `song_mua`, nhân vật `khai2026` cầm điện thoại) → bãi sông 1075 (`lang_song`). Hộp chữ to "XUYÊN KHÔNG VỀ NĂM 1075" (hook_box) hiện tới khi có nhãn cảnh đầu tiên. Dòng 1 caption / bìa có "xuyên không" hoặc "2026 → 1075".
 - ⭐ BÌA GHI TO SỐ TẬP (chủ chốt 06/12 14:39): hộp hook ở khung đầu có dòng đỏ to "TẬP N" phía trên, dưới là "XUYÊN KHÔNG VỀ NĂM 1075" 1 dòng. Máy dựng tự lấy "TẬP N" từ `ep_label` (hoặc spec `hook_ep`). Lý do: TikTok lấy khung đầu làm bìa, các tập trông giống hệt nhau.
+- ⭐ MỞ ĐẦU GỌN + NỘI DUNG SÂU (chủ chốt 07/12 13:40): mở đầu CHỈ 2 câu — câu 1 gộp tiền đề xuyên không + mấu chốt tập (vd "Tôi từ năm 2026 rơi về năm 1075, và vừa đếm ra kho muối của triều đình thiếu ba trăm thăng."), câu 2 tóm tập trước (nhãn TẬP TRƯỚC). BỚT câu "ở năm 2026 / thời của tôi": giữa tập tối đa 1 câu nhắc tương lai, không dùng câu kết "Kỹ sư năm 2026 như tôi…". Thay bằng câu có ý: vì sao nhân vật làm thế, cái giá phải trả, ai chịu thiệt (vd "Kẻ trộm khôn không lấy nhiều ở một chỗ, mà lấy ít ở mọi chỗ"; "Một cuốn sổ chỉ có giá khi người giữ sổ không thuộc về ai").
 - ⭐ ĐỘ DÀI (chủ chốt 06/12 20:11): mỗi tập ~2:55 (170–185 s) ≈ 60–68 câu, câu 6–18 từ, 1 câu = 1 ý = 1 hình; thứ gì nhắc trong lời phải thấy trên hình. (Trước 06/12: 30–45 câu ~1:50.)
 - Giọng từng câu: gọi W87 MỖI CÂU MỘT LẦN (gửi cả bài hay lỗi 'giong_loi cum N'), cắt lặng đầu/cuối (giữ 0,06 s / 0,12 s), nghỉ 0,35 s giữa câu, 0,7 s trước đoạn mới, 1,2 s sau câu hỏi chọn. Cách làm: `/tmp/tts_each.py` + `/tmp/trim.sh` + `/tmp/make_spec.py` (đã ghi lại trong mục 2).
 - Có 1 điểm chọn hỏi người xem (thẻ `choice` + `[nghỉ 1.2]`), cú lật gần cuối, câu kết gọi lại chi tiết mở đầu, câu cuối là câu hỏi kéo bình luận.
@@ -42,8 +43,8 @@ Dàn ý 120 chương / 8 hồi (1075–1085): Claude Doc https://claude.ai/artif
 | 9 | Khoa thi đầu tiên | 11 | tmdv-t09 | 06/12 12:00 |
 | 10 | Lê Văn Thịnh | 12 | tmdv-t10 | 06/12 20:00 (máy dựng mới 05/12) |
 | 11 | Thử thách của quan thuế | 13 | tmdv-t11 | 07/12 12:00 (2:57) |
-| 12 | Sai lệch 300 thăng | 14 | tmdv-t12 | 07/12 20:00 (3:03) |
-| 13 | Lời từ chối | 15 | tmdv-t13 | 08/12 12:00 |
+| 12 | Sai lệch 300 thăng | 14 | tmdv-t12 | 07/12 20:00 (sửa 07/12: mở đầu gọn, ~3:00) |
+| 13 | Lời từ chối | 15 | tmdv-t13 | 08/12 12:00 (sửa 07/12: mở đầu gọn) |
 
 ## 4. Sổ liên tục (sau tập 13)
 - Thời gian: cuối tháng 2/1075. Tập 11–12: 3 ngày đếm kho muối ở bến sông Thăng Long; tập 13: hôm sau + đêm cháy + rạng sáng.
