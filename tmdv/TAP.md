@@ -45,11 +45,13 @@ Dàn ý 120 chương / 8 hồi (1075–1085): Claude Doc https://claude.ai/artif
 | 11 | Thử thách của quan thuế | 13 | tmdv-t11 | 07/12 12:00 (2:57) |
 | 12 | Sai lệch 300 thăng | 14 | tmdv-t12 | 07/12 20:00 (sửa 07/12: mở đầu gọn, ~3:00) |
 | 13 | Lời từ chối | 15 | tmdv-t13 | 08/12 12:00 (sửa 07/12: mở đầu gọn) |
+| 14 | Phủ Thái úy | 16 | tmdv-t14 | 08/12 19:40 (dựng gấp, 2:50) |
 
-## 4. Sổ liên tục (sau tập 13)
+## 4. Sổ liên tục (sau tập 14)
 - Thời gian: cuối tháng 2/1075. Tập 11–12: 3 ngày đếm kho muối ở bến sông Thăng Long; tập 13: hôm sau + đêm cháy + rạng sáng.
 - Tập 11: Đỗ Minh Túc (quan coi thuế muối, béo trắng, cười, lần chuỗi hạt) ra đề đếm kho muối "chở từ một châu ven biển phía đông" (KHÔNG nêu tên châu khi chưa đủ 2 nguồn; SGGP có nhắc "châu Vĩnh An (Quảng Ninh)" – mới 1 nguồn chắc + 1 bài vjol). Sổ: 600 bao × 10 thăng = 6.000. Khải chia 60 lô × 10 bao, đong mẫu, gậy thước; Ngọc Anh chép sổ; Hổ canh. Số bao đủ, muối thiếu 300 thăng.
 - Tập 12: thủ kho xúc mỗi bao ½ thăng (600 × ½ = 300), giấu muối dưới rơm trên thuyền ở bến; có thẻ gỗ khắc chữ Đỗ (Hổ đọc). Túc nói thủ kho là họ hàng xa, sai lính giải đi; giữ lời cho Khải ra ngục, ở nhà trọ cạnh bến; mời Khải về dưới trướng, hạn sáng mai.
 - Tập 13: Khải từ chối, trả thẻ gỗ; sổ đối chiếu Ngọc Anh chép 2 bản, 1 bản gửi Lê Văn Thịnh. Túc doạ khéo "đêm kinh thành tối, nhà tre mái rơm". Đêm: Hổ bị gọi ra bến (thuyền lạ), cửa nhà trọ bị chèn, mái cháy; Khải phá vách thoát, cuốn sổ mới (cách đếm kho) cháy sém 1 góc; không ai bị thương; có bó đuốc cháy dở, không có chứng chỉ về họ Đỗ. Rạng sáng: quân hầu phủ Thái úy (Lý Thường Kiệt) đến gọi Khải. Ngọc Anh dặn "chỉ nói về con số".
 - Ai biết gì: chưa ai biết Khải từ tương lai. Túc là kẻ thù ngầm. Cuốn sổ tay gốc (từ 2026) vẫn ở Ngọc Anh.
-- Tiếp theo: chương 16 "Phủ Thái úy" – Lý Thường Kiệt hỏi "Ngươi là gián điệp của ai?", Khải trả lời bằng bảng tính lương cho mười vạn quân. Chương 17: giao kiểm kho lương phía bắc, Hổ làm người canh.
+- Tập 14: phủ Thái úy. Trên án thư: sổ đối chiếu (Ngọc Anh chép, Lê Văn Thịnh chú) + ĐƠN HỌ ĐỖ tố Khải là gián điệp phương bắc. Lý Thường Kiệt hỏi "ngươi là gián điệp của ai?", rồi ra đề: giả sử 10 vạn quân đi xa 1 tháng (1 thăng/người/ngày → 3.000.000 thăng; phu gánh 60 thăng, đi 10 ngày về 10 ngày, ăn 20 → giao 40; 100.000 ÷ 40 = 2.500 lượt phu/ngày). Khải: "học từ những đội quân thua vì đói". LTK: "ta chỉ tin con số"; giao Khải kiểm các kho lương phía bắc, Hổ đi cùng (vừa giữ vừa canh); "sai một lần, ta giao ngươi cho họ Đỗ". Ra cổng gặp Túc cũng được gọi; Túc: "đường lên phía bắc xa lắm đấy" – biết trước việc Khải được giao.
+- Tiếp theo (đã qua chương 16): chương 17 kho lương phía bắc. Ghi cũ: chương 16 "Phủ Thái úy" – Lý Thường Kiệt hỏi "Ngươi là gián điệp của ai?", Khải trả lời bằng bảng tính lương cho mười vạn quân. Chương 17: giao kiểm kho lương phía bắc, Hổ làm người canh.
