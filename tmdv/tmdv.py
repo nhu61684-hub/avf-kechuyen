@@ -315,6 +315,7 @@ LOOKS = {
     'vua':    dict(robe=(222, 176, 50), belt=(170, 40, 30), pants=(120, 70, 30), leg='dai', hair='mu_vang', skin=(240, 200, 158), long=True),
     'ngocanh': dict(robe=(54, 92, 140), belt=(236, 220, 190), pants=(40, 50, 70), leg='dai', hair='bui', skin=(240, 202, 160), long=True),
     'thiet':  dict(robe=(70, 52, 40), belt=(40, 30, 24), pants=(40, 30, 24), leg='dai', hair='bui', skin=(196, 140, 100), ria=True),
+    'tongdan': dict(robe=(44, 46, 70), belt=(176, 44, 40), pants=(30, 30, 40), leg='dai', hair='khan', skin=(206, 160, 116), beard=True, long=True),
     'ltk':    dict(robe=(38, 48, 92), belt=(214, 170, 70), pants=(26, 26, 34), leg='dai', hair='mu', skin=(226, 186, 150), long=True, ria=True),
     'tuc':    dict(robe=(116, 34, 40), belt=(214, 170, 70), pants=(44, 26, 26), leg='dai', hair='mu', skin=(246, 214, 182), long=True, ria=True),
     'haotruong': dict(robe=(90, 50, 34), belt=(200, 150, 60), pants=(40, 30, 24), leg='dai', hair='khan', skin=(214, 168, 120), beard=True, long=True),
