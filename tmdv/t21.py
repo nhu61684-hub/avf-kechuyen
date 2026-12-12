@@ -132,7 +132,7 @@ S = [
           card=dict(type='paper', title='TRONG TÚI', lines=['MUỐI', 'GẠO RANG', 'VẢI BĂNG LUỘC SẠCH', 'BẦU RƯỢU MẠNH'], fs=34, y=550, stagger=0.5)), 'lang'),
     ("Đau bụng đi ngoài thì nấu nước cháo muối, có vết thương thì rửa nước sôi để nguội rồi mới băng.",
      dict(bg='kho', lantern=(540, 960), cast=[K(x=540, pose='chi', expr='thuong', talk=True, focus=True)],
-          card=dict(type='table', cols=['GẶP', 'LÀM'], rows=[['Đi ngoài', 'Nước cháo muối'], ['Vết thương', 'Rửa nước sôi nguội · băng sạch']], cw=[200, 420], y=570)), 'lang'),
+          card=dict(type='table', cols=['GẶP', 'LÀM'], rows=[['Đi ngoài', 'Nước cháo muối'], ['Vết thương', 'Rửa nước sôi · băng sạch']], cw=[220, 380], y=570)), 'lang'),
     ("Mỗi đội mười người có một nồi riêng, chỉ uống nước đã đun sôi, đến đâu đào hố xí xa chỗ lấy nước.",
      dict(bg='lang_song', fire=[[540, 1100, .4]], baskets=[[540, 120, 'NỒI CỦA ĐỘI', .8]], cast=[dict(id='linh', x=260, s=.85, pose='ngoi'), dict(id='linh', x=820, s=.85, pose='ngoi', flip=True)]), 'lang'),
     ("Thằng Cò, đứa trẻ suýt chết vì tả hôm nào, chạy khắp trại dạy lính nấu nước cháo muối.",
