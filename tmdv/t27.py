@@ -19,7 +19,7 @@ import json, sys
 
 EP = 27
 JOB = 'tmdv-t27'
-TITLE = 'Bốn mươi ngày trước thành Ung'
+TITLE = '40 ngày trước thành Ung'
 
 K = lambda **kw: dict(id='khai', name='KHẢI', **kw)
 TH = lambda **kw: dict(id='thinh', name='LÊ VĂN THỊNH', **kw)
