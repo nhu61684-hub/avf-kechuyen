@@ -16,6 +16,15 @@ LOOKS = {
     'hanh': dict(hair=(0.6, 0.6, 0.62), style='bun', shirt=(0.5, 0.33, 0.24), pants=(0.12, 0.12, 0.13), age=1),
     'an': dict(hair=(0.05, 0.04, 0.04), style='short', shirt=(0.45, 0.5, 0.3), pants=(0.2, 0.24, 0.16), cap=(0.38, 0.43, 0.25), badge=True),
     'phapy': dict(hair=(0.1, 0.08, 0.06), style='short', shirt=(0.96, 0.97, 0.98), coat=True, pants=(0.3, 0.32, 0.36), glasses=True),
+    # --- Thiên Mệnh Đại Việt (1075–1077): giữ màu áo/mũ như bản 2D
+    'khai': dict(hair=(0.05, 0.04, 0.04), style='short', shirt=(0.55, 0.36, 0.2), coat=True, pants=(0.18, 0.14, 0.1), watch=True),
+    'ho': dict(hair=(0.05, 0.04, 0.04), style='short', shirt=(0.5, 0.33, 0.18), pants=(0.16, 0.13, 0.1), khan=(0.72, 0.12, 0.08),
+               mustache=True),
+    'ngocanh': dict(hair=(0.05, 0.04, 0.04), style='bun', shirt=(0.2, 0.32, 0.6), coat=True, pants=(0.12, 0.16, 0.3), lips=True),
+    'ltk': dict(hair=(0.06, 0.05, 0.05), style='short', shirt=(0.15, 0.2, 0.45), coat=True, pants=(0.1, 0.1, 0.14), muquan=True,
+                mustache=True, sash=(0.82, 0.62, 0.2)),
+    'tuc': dict(hair=(0.06, 0.05, 0.05), style='short', shirt=(0.62, 0.12, 0.1), coat=True, pants=(0.2, 0.08, 0.06), muquan=True,
+                sash=(0.85, 0.7, 0.3)),
     'canbo': dict(hair=(0.05, 0.04, 0.04), style='short', shirt=(0.45, 0.5, 0.3), pants=(0.2, 0.24, 0.16), cap=(0.38, 0.43, 0.25)),
 }
 
@@ -47,6 +56,8 @@ def make_char(name, who=None):
     if L.get('scarf'):
         box((0.6, 0.48, 0.14), (0, 0, 1.72), L['scarf'], hips, bevel=0.04)
         box((0.14, 0.05, 0.5), (0.16, -0.25, 1.45), L['scarf'], hips, bevel=0.02)
+    if L.get('sash'):  # đai lưng quan
+        box((0.8, 0.48, 0.1), (0, 0, 1.05), L['sash'], hips, bevel=0.02)
     neck = empty((0, 0, 1.72), hips)
     head = empty((0, 0, 1.72), neck)
     box((0.56, 0.52, 0.56), (0, 0, 2.02), SKIN, head, bevel=0.09)
@@ -70,6 +81,14 @@ def make_char(name, who=None):
         box((0.5, 0.22, 0.04), (0, -0.36, 2.32), L['cap'], head, bevel=0.01)
         box((0.66, 0.62, 0.05), (0, 0.02, 2.33), (0.7, 0.1, 0.08), head, bevel=0.01)
         box((0.08, 0.03, 0.1), (0, -0.3, 2.44), (0.9, 0.75, 0.2), head, bevel=0.01)
+    if L.get('khan'):  # khăn quấn đầu (ông Hổ)
+        box((0.64, 0.6, 0.16), (0, 0.02, 2.3), L['khan'], head, bevel=0.05)
+        box((0.2, 0.12, 0.2), (0.18, 0.3, 2.3), L['khan'], head, bevel=0.04, rot=(0.3, 0, 0.4))
+    if L.get('muquan'):  # mũ quan đen có cánh chuồn
+        box((0.6, 0.56, 0.34), (0, 0.04, 2.48), (0.05, 0.05, 0.06), head, bevel=0.05)
+        box((0.4, 0.3, 0.22), (0, 0.12, 2.72), (0.05, 0.05, 0.06), head, bevel=0.05)
+        for sx in (-1, 1):
+            box((0.42, 0.03, 0.1), (sx * 0.5, 0.2, 2.62), (0.05, 0.05, 0.06), head, bevel=0.01, rot=(0, sx * 0.1, 0))
     eyes = []
     for sx in (-1, 1):
         e = box((0.06, 0.03, 0.09), (sx * 0.12, -0.265, 2.05), BLK, head, bevel=0)

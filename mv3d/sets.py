@@ -377,3 +377,137 @@ def kho_hang(o):
 
 BUILDERS = dict(van_phong=van_phong, bep=bep, kho_hang=kho_hang, hien_sang=lambda o: hien(o, True), xuong_rang=lambda o: xuong_rang(o, False), xuong_rang_ngay=lambda o: xuong_rang(o, True), phong_an=phong_an,
                 doi_cau_dat=doi_cau_dat, cong_trai=cong_trai, phong_khach2=phong_khach2, hien=hien, phong_ho_so=phong_ho_so)
+
+
+# ---------------------------------------------------------------- THIÊN MỆNH ĐẠI VIỆT: bờ nam sông Như Nguyệt
+def bo_song(o, night=True):
+    rnd = random.Random(11)
+    box((90, 14, 0.2), (o[0], o[1] + 1, -0.1), (0.5, 0.42, 0.28) if not night else (0.3, 0.26, 0.2), bevel=0)  # bãi cát bờ nam
+    box((140, 40, 0.1), (o[0], o[1] + 27, -0.25), (0.16, 0.3, 0.42) if not night else (0.06, 0.12, 0.2), bevel=0)  # mặt sông
+    for k in range(40):  # gợn sóng
+        box((1.2 + rnd.random() * 2, 0.08, 0.02), (o[0] - 40 + rnd.random() * 80, o[1] + 9 + rnd.random() * 34, -0.18),
+            (0.5, 0.62, 0.72) if not night else (0.2, 0.3, 0.42), bevel=0)
+    box((140, 30, 0.6), (o[0], o[1] + 60, 0.1), (0.24, 0.32, 0.2) if not night else (0.08, 0.12, 0.1), bevel=0)  # bờ bắc
+    for k in range(8):  # núi hai bên
+        sphere(10 + rnd.random() * 8, (o[0] - 70 + k * 20, o[1] + 75 + rnd.random() * 10, -4),
+               (0.35, 0.42, 0.36) if not night else (0.08, 0.1, 0.14), scale=(1.4, 1, 0.8))
+    if night:
+        for k in range(7):  # lửa trại quân Tống bờ bắc
+            sphere(0.35, (o[0] - 24 + k * 8 + rnd.random() * 2, o[1] + 47, 0.7), (1.0, 0.6, 0.2))
+    for k in range(16):  # rặng tre, lũy đất bờ nam
+        x = o[0] - 30 + k * 4 + rnd.random() * 1.5
+        for j in range(4):
+            cyl(0.07, 6 + rnd.random() * 2, (x + j * 0.35, o[1] + 6.5 + (j % 2) * 0.4, 3.5), (0.35, 0.45, 0.2), rot=(0.05 * (j - 1.5), 0.08, 0))
+        sphere(1.4, (x + 0.5, o[1] + 6.8, 7.0), (0.2, 0.36, 0.16) if not night else (0.07, 0.14, 0.08), scale=(1.3, 1, 0.8))
+    box((60, 1.2, 1.0), (o[0], o[1] + 5.2, 0.5), (0.42, 0.33, 0.2) if not night else (0.22, 0.18, 0.13))  # lũy đất thấp
+    for k in range(3):  # lều tranh
+        x = o[0] - 9 + k * 9
+        box((3.2, 2.6, 2.0), (x, o[1] + 10, 1.0), (0.55, 0.45, 0.28) if not night else (0.25, 0.2, 0.14))
+        box((3.6, 1.8, 0.2), (x, o[1] + 9.3, 2.4), (0.6, 0.5, 0.25) if not night else (0.3, 0.24, 0.14), rot=(0.55, 0, 0))
+        box((3.6, 1.8, 0.2), (x, o[1] + 10.7, 2.4), (0.6, 0.5, 0.25) if not night else (0.3, 0.24, 0.14), rot=(-0.55, 0, 0))
+    # bát nước + đuốc
+    cyl(0.22, 0.14, (o[0] + 1.6, o[1] + 0.2, 0.07), (0.85, 0.85, 0.82))
+    for x in (-4.5, 4.8):
+        cyl(0.05, 2.2, (o[0] + x, o[1] + 2.4, 1.1), WOOD2)
+        sphere(0.2, (o[0] + x, o[1] + 2.4, 2.3), (1.0, 0.65, 0.25))
+    return dict(o=o, bg=(0.04, 0.05, 0.09) if night else (0.62, 0.72, 0.82), night=night, cam=(o[0], o[1] - 9, 3.0),
+                look=(o[0], o[1] + 3, 1.6))
+
+
+BUILDERS.update(bo_song=lambda o: bo_song(o, True), bo_song_ngay=lambda o: bo_song(o, False))
+
+
+# ---------------------------------------------------------------- TMĐV: lều chỉ huy (họp quân), trong lều, đèn dầu
+def leu_chi_huy(o):
+    rnd = random.Random(5)
+    box((30, 20, 0.2), (o[0], o[1] + 4, -0.1), (0.36, 0.28, 0.18), bevel=0)  # nền đất nện
+    box((8, 5, 0.04), (o[0], o[1] + 1.5, 0.02), (0.55, 0.4, 0.22), bevel=0)  # chiếu cói
+    for k in range(9):
+        box((0.04, 5, 0.01), (o[0] - 3.6 + k * 0.9, o[1] + 1.5, 0.045), (0.45, 0.32, 0.18), bevel=0)
+    box((22, 0.2, 7), (o[0], o[1] + 5.5, 3.5), (0.62, 0.52, 0.36), bevel=0)  # vách vải sau
+    for sx in (-1, 1):
+        box((0.2, 14, 7), (o[0] + sx * 11, o[1] + 0, 3.5), (0.58, 0.48, 0.33), bevel=0)
+    for k in range(-3, 4):  # nếp vải
+        box((0.06, 0.1, 6.6), (o[0] + k * 3, o[1] + 5.38, 3.4), (0.5, 0.41, 0.28), bevel=0)
+    box((24, 12, 0.2), (o[0], o[1] + 0.5, 7.0), (0.5, 0.42, 0.3), bevel=0, rot=(0.0, 0, 0))  # mái
+    for x in (-6, 6):
+        cyl(0.14, 7, (o[0] + x, o[1] + 4.6, 3.5), WOOD2)
+    box((3.6, 1.6, 0.12), (o[0], o[1] + 2.6, 0.75), WOODL)  # án thư thấp
+    for sx in (-1, 1):
+        for sy in (-1, 1):
+            box((0.1, 0.1, 0.7), (o[0] + sx * 1.6, o[1] + 2.6 + sy * 0.6, 0.35), WOOD2)
+    box((2.8, 1.2, 0.02), (o[0], o[1] + 2.6, 0.82), (0.86, 0.8, 0.62), bevel=0)  # tấm bản đồ
+    for k in range(6):
+        box((0.9 + rnd.random(), 0.04, 0.01), (o[0] - 0.8 + rnd.random() * 1.6, o[1] + 2.2 + k * 0.15, 0.835), (0.3, 0.4, 0.6), bevel=0)
+    box((1.6, 0.06, 2.0), (o[0] + 5.5, o[1] + 5.3, 3.2), (0.84, 0.78, 0.6), bevel=0.01)  # bản đồ treo vách
+    box((1.2, 0.03, 0.05), (o[0] + 5.5, o[1] + 5.25, 3.0), (0.25, 0.4, 0.62), bevel=0)
+    for x in (-2.6, 2.6):  # đèn dầu
+        cyl(0.06, 1.6, (o[0] + x, o[1] + 3.4, 0.8), WOOD2)
+        sphere(0.2, (o[0] + x, o[1] + 3.4, 1.7), (1.0, 0.72, 0.3))
+    box((3.0, 0.06, 1.6), (o[0], o[1] + 5.35, 3.6), RED, bevel=0.01)  # băng đỏ trên vách
+    box((2.6, 0.04, 1.2), (o[0], o[1] + 5.3, 3.6), (0.8, 0.62, 0.22), bevel=0)
+    for k, x in enumerate((-3.4, 3.4)):  # cờ đỏ dựng góc
+        cyl(0.04, 3.6, (o[0] + x, o[1] + 4.6, 1.8), WOOD2)
+        box((0.9, 0.02, 0.6), (o[0] + x + 0.46, o[1] + 4.6, 3.3), RED, bevel=0)
+    return dict(o=o, bg=(0.1, 0.08, 0.06), night=False, cam=(o[0], o[1] - 8, 2.6), look=(o[0], o[1] + 2.4, 1.6))
+
+
+# ---------------------------------------------------------------- TMĐV: trại quân Tống (ngoài trời, lều, cờ, lửa)
+def trai_tong(o, night=True):
+    rnd = random.Random(21)
+    g = (0.34, 0.3, 0.22) if not night else (0.16, 0.14, 0.12)
+    box((120, 60, 0.2), (o[0], o[1] + 20, -0.1), g, bevel=0)
+    for k in range(10):  # lều trắng hình nón
+        x = o[0] - 22 + k * 5 + rnd.random() * 1.5
+        y = o[1] + 7 + (k % 3) * 4 + rnd.random()
+        c = (0.82, 0.78, 0.68) if not night else (0.36, 0.34, 0.32)
+        cyl(1.6, 1.6, (x, y, 0.8), c, verts=8)
+        cyl(0.05, 1.0, (x, y, 2.0), WOOD2)
+        sphere(1.6, (x, y, 1.6), c, scale=(1, 1, 0.7))
+    for k in range(6):  # cờ
+        x = o[0] - 15 + k * 6
+        cyl(0.06, 5, (x, o[1] + 5, 2.5), WOOD2)
+        box((1.2, 0.03, 0.8), (x + 0.62, o[1] + 5, 4.5), (0.12, 0.2, 0.42) if k % 2 else (0.62, 0.52, 0.2), bevel=0)
+    box((40, 0.8, 1.6), (o[0], o[1] + 18, 0.8), WOOD2)  # rào gỗ
+    for k in range(40):
+        cyl(0.1, 2.6, (o[0] - 20 + k, o[1] + 18.4, 1.3), WOOD)
+    for (x, yy) in ((1.6, 3.5), (-2.4, 9.0), (4.0, 12.0)):  # lửa trại
+        for a in range(6):
+            cyl(0.06, 1.0, (o[0] + x + 0.4 * math.cos(a), o[1] + yy + 0.4 * math.sin(a), 0.2), WOOD2, rot=(0.3 * math.sin(a), 0.3 * math.cos(a), 0))
+        sphere(0.45, (o[0] + x, o[1] + yy, 0.55), (1.0, 0.55, 0.15), scale=(1, 1, 1.5))
+        sphere(0.25, (o[0] + x, o[1] + yy, 1.0), (1.0, 0.85, 0.4))
+    for k in range(6):
+        sphere(9 + rnd.random() * 6, (o[0] - 50 + k * 20, o[1] + 45, -3), (0.3, 0.36, 0.3) if not night else (0.07, 0.08, 0.12), scale=(1.5, 1, 0.8))
+    return dict(o=o, bg=(0.04, 0.05, 0.09) if night else (0.66, 0.72, 0.8), night=night, cam=(o[0], o[1] - 9, 3.0), look=(o[0], o[1] + 3, 1.6))
+
+
+# ---------------------------------------------------------------- TMĐV: điện ở kinh thành Thăng Long (phiên xét)
+def dien(o):
+    box((40, 30, 0.2), (o[0], o[1] + 6, -0.1), (0.42, 0.3, 0.2), bevel=0)  # sàn gỗ
+    for k in range(-8, 9):
+        box((0.03, 30, 0.01), (o[0] + k * 1.2, o[1] + 6, 0.005), (0.34, 0.24, 0.15), bevel=0)
+    box((3.2, 18, 0.03), (o[0], o[1] + 6, 0.02), (0.6, 0.12, 0.08), bevel=0)  # thảm đỏ giữa
+    box((30, 0.3, 9), (o[0], o[1] + 9, 4.5), (0.56, 0.2, 0.12), bevel=0)  # vách sau sơn đỏ
+    for k in range(-4, 5):  # ô cửa bức bàn
+        box((2.4, 0.05, 4.0), (o[0] + k * 3.2, o[1] + 8.82, 3.0), (0.45, 0.16, 0.1), bevel=0.02)
+        box((2.0, 0.04, 3.4), (o[0] + k * 3.2, o[1] + 8.78, 3.0), (0.36, 0.13, 0.08), bevel=0)
+    for sx in (-1, 1):
+        for k in range(4):  # cột đỏ
+            cyl(0.28, 9, (o[0] + sx * (2.6 + k * 2.4), o[1] + 4.0 + k * 1.4, 4.5), (0.66, 0.16, 0.1))
+            cyl(0.38, 0.4, (o[0] + sx * (2.6 + k * 2.4), o[1] + 4.0 + k * 1.4, 0.2), (0.5, 0.46, 0.4))
+    box((8, 3.4, 0.8), (o[0], o[1] + 7.2, 0.4), (0.5, 0.36, 0.2))  # bệ ngai
+    box((3, 1.6, 0.1), (o[0], o[1] + 7.2, 1.9), (0.82, 0.62, 0.2))  # sập vàng (để trống, không có vua trên hình)
+    box((3.2, 0.3, 2.0), (o[0], o[1] + 7.9, 2.6), (0.82, 0.62, 0.2))
+    box((5, 0.1, 1.2), (o[0], o[1] + 8.7, 6.4), (0.2, 0.16, 0.12), bevel=0.02)  # hoành phi
+    box((4.6, 0.06, 0.9), (o[0], o[1] + 8.66, 6.4), (0.82, 0.62, 0.2), bevel=0)
+    for sx in (-1, 1):  # lọng + đèn
+        cyl(0.05, 3.4, (o[0] + sx * 3.2, o[1] + 6.6, 1.7), WOOD2)
+        cyl(0.9, 0.3, (o[0] + sx * 3.2, o[1] + 6.6, 3.4), (0.86, 0.66, 0.2), verts=12)
+        sphere(0.22, (o[0] + sx * 1.9, o[1] + 5, 2.4), (1.0, 0.78, 0.36))
+        cyl(0.04, 2.2, (o[0] + sx * 1.9, o[1] + 5, 1.2), (0.82, 0.62, 0.2))
+    box((40, 18, 0.3), (o[0], o[1] + 2, 9.2), (0.32, 0.12, 0.08), bevel=0)  # trần
+    return dict(o=o, bg=(0.5, 0.36, 0.24), night=False, cam=(o[0], o[1] - 8, 2.8), look=(o[0], o[1] + 3, 1.8))
+
+
+BUILDERS.update(leu_chi_huy=leu_chi_huy, trai_tong=lambda o: trai_tong(o, True), trai_tong_ngay=lambda o: trai_tong(o, False),
+                dien=dien)

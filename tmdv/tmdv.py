@@ -14,7 +14,7 @@ Spec (JSON) – xem tmdv/t10.py:
 Dùng: SPEC_JSON=<file|chuỗi> python3 tmdv/tmdv.py  → out/out.mp4, out/qc.jpg
 Soát: DRY=1 FRAMES_AT="0.5,4,9" … → out/at_*.png ;  DRY=1 SHEET=1 → out/sheet.jpg (1 khung/câu)
 """
-import json, math, os, re, subprocess, sys, urllib.request, wave
+import json, math, os, re, subprocess, sys, time, urllib.request, wave
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter, ImageFont, ImageChops
 
@@ -292,6 +292,106 @@ BG_MAKERS = {
     'truong_thi_dem': lambda: bg_truong_thi(True), 'cung': bg_cung, 'kho': bg_kho,
 }
 _BG = {}
+
+
+# ---------------------------------------------------------------- NỀN 3D (Blender, mv3d) – người vẫn là 2D
+# shot bg='3d:<bối cảnh trong mv3d.sets.BUILDERS>' (vd 3d:bo_song, 3d:bo_song_ngay, 3d:leu_chi_huy, 3d:trai_tong, 3d:dien),
+# cam3d='pan:x0>x1' (toạ độ 2D, mặc định lia nhẹ ±PAN3D). Nền dựng 10 khung/giây, người trượt theo máy quay.
+BG3D = os.environ.get('BG3D', os.path.join(WORK, 'bg3d'))
+PAN3D = 30
+PXU3D = 26 / 36 * 1920 / 5.2       # px 2D cho 1 đơn vị 3D ở tầm đứng (ống 26 mm, cách 5,2)
+STEP3D = int(os.environ.get('STEP3D', '3'))
+_B3 = {}
+
+
+def cam3d_of(shots, i):
+    c = shots[i].get('cam3d')
+    if c:
+        return c
+    d = PAN3D if i % 2 == 0 else -PAN3D
+    return f'pan:{540 - d}>{540 + d}'
+
+
+def bg3d_night(name):
+    nm = name[3:]
+    return nm in ('bo_song', 'trai_tong')
+
+
+def bg3d_at(shots, starts, end_at, i, tt):
+    fi = int(round(tt * 30))
+    fi -= fi % STEP3D
+    t3 = fi / 30
+    c = cam3d_of(shots, i)
+    slide = 0.0
+    if c.startswith('pan:'):
+        a, b = [float(v) for v in c[4:].split('>')]
+        dur = (starts[i + 1] if i + 1 < len(starts) else end_at) - starts[i]
+        u = min(1.0, max(0.0, (t3 - starts[i]) / max(dur, 1.0)))
+        k = u * u * (3 - 2 * u)
+        slide = -(b - a) / 105.0 * k * PXU3D
+    return fi, slide
+
+
+def get_bg3d(fi):
+    while fi > 0 and not os.path.exists(os.path.join(BG3D, f'f_{fi:05d}.jpg')):
+        fi -= 1
+    if fi not in _B3:
+        if len(_B3) > 6:
+            _B3.clear()
+        _B3[fi] = Image.open(os.path.join(BG3D, f'f_{fi:05d}.jpg')).convert('RGB').resize((W, H), Image.BICUBIC)
+    return _B3[fi].copy()
+
+
+def render_bg3d(spec, shots, starts, end_at):
+    import subprocess
+    root = os.path.dirname(HERE)
+    os.makedirs(BG3D, exist_ok=True)
+    beats = []
+    for i, sh in enumerate(shots):
+        bg = str(sh.get('bg', ''))
+        beats.append(dict(bg=bg[3:] if bg.startswith('3d:') else 'bo_song', cast=[], cam=cam3d_of(shots, i)))
+    bspec = dict(sents=spec['sents'], beats=beats, cast_only=True)
+    sp = os.path.join(WORK, 'bg3d_spec.json'); tp = os.path.join(WORK, 'bg3d_tl.json')
+    json.dump(bspec, open(sp, 'w'), ensure_ascii=False)
+    json.dump(dict(beat_start=starts, end_at=end_at, fps=30), open(tp, 'w'))
+    # chỉ dựng khung của các câu nền 3D
+    rngs = []
+    for i, sh in enumerate(shots):
+        if str(sh.get('bg', '')).startswith('3d:'):
+            f0 = int(starts[i] * 30) - (int(starts[i] * 30) % STEP3D)
+            f1 = int(((starts[i + 1] if i + 1 < len(starts) else end_at) + 0.1) * 30)
+            if rngs and f0 <= rngs[-1][1]:
+                rngs[-1][1] = max(rngs[-1][1], f1)
+            else:
+                rngs.append([f0, f1])
+    if rngs and str(shots[-1].get('bg', '')).startswith('3d:'):
+        rngs[-1][1] = int(end_at * 30) + STEP3D
+    if rngs and rngs[0][0] <= 20:
+        rngs[0][0] = 0
+    frames = [f for a, b in rngs for f in range(a, b, STEP3D)]
+    nproc = int(os.environ.get('NPROC3D', str(os.cpu_count() or 2)))
+    per = (len(frames) + nproc - 1) // nproc
+    procs = []
+    env0 = dict(os.environ, RW=os.environ.get('RW3D', '720'), RH=os.environ.get('RH3D', '1280'), FONT_DIR=os.path.join(HERE, 'fonts'))
+    for p in range(nproc):
+        part = frames[p * per:(p + 1) * per]
+        if not part:
+            continue
+        # gom thành các đoạn liền nhau
+        segs, a = [], part[0]
+        for x, y in zip(part, part[1:] + [None]):
+            if y is None or y != x + STEP3D:
+                segs.append((a, x + 1)); a = y
+        env = dict(env0, TEX_DIR=os.path.join(WORK, f'tex3d_{p}'))
+        cmd = ' && '.join(f'{sys.executable} -m mv3d.render3d {sp} {tp} {BG3D} {a} {b} {STEP3D} > {WORK}/r3d_{p}_{a}.log 2>&1' for a, b in segs)
+        procs.append(subprocess.Popen(['bash', '-c', cmd], cwd=root, env=env))
+    t0 = time.time()
+    for pr in procs:
+        pr.wait()
+    got = len([x for x in os.listdir(BG3D) if x.startswith('f_')])
+    print(json.dumps({'bg3d_frames': got, 'need': len(frames), 'sec': round(time.time() - t0)}), flush=True)
+    if got < len(frames) * 0.95:
+        raise SystemExit('thieu khung nen 3D')
 
 
 def get_bg(name):
@@ -1038,6 +1138,11 @@ def main():
     n = len(sents)
     starts, durs, voices, end_at, total = timeline(spec, dry)
     print(json.dumps({'sentences': n, 'duration': round(total, 2)}, ensure_ascii=False), flush=True)
+    if os.environ.get('TL_OUT'):
+        json.dump(dict(starts=starts, durs=durs, beat_start=starts, end_at=end_at, total=total, fps=30), open(os.environ['TL_OUT'], 'w'))
+        return
+    if any(str(sh.get('bg', '')).startswith('3d:') for sh in shots) and not dry:
+        render_bg3d(spec, shots, starts, end_at)
     chunks = []
     for i, s in enumerate(sents):
         cs = split_chunks(s)
@@ -1086,8 +1191,14 @@ def main():
     def scene_img(i, tt):
         sh = shots[i]
         bgn = sh.get('bg', 'nguc')
-        im = get_bg(bgn).copy()
-        if sh.get('night'):
+        is3d = bgn.startswith('3d:')
+        if is3d:
+            bgt, slide = bg3d_at(shots, starts, end_at, i, tt)
+            im = get_bg3d(bgt)
+            base3d = im.copy()
+        else:
+            im = get_bg(bgn).copy()
+        if sh.get('night') and not is3d:
             im = Image.blend(im, Image.new('RGB', (W, H), (20, 22, 36)), 0.45)
         lt = tt - starts[i] + 0.3
         d = ImageDraw.Draw(im)
@@ -1104,9 +1215,14 @@ def main():
         focus = (540, 1000)
         NAMES.clear()
         for c in sh.get('cast', []):
+            if is3d:
+                c = dict(c, x=c.get('x', 540) + slide)
             hc = draw_char(im, c, lt + (hash(c.get('id')) % 7) * .3, talking and c.get('talk', False))
             if c.get('focus') or focus == (540, 1000):
                 focus = hc
+        if is3d and bg3d_night(bgn):  # người 2D tối theo nền đêm 3D
+            diff = ImageChops.difference(im, base3d).convert('L').point(lambda v: 255 if v > 6 else 0)
+            im = Image.composite(Image.blend(im, Image.new('RGB', (W, H), (24, 30, 58)), 0.3), im, diff)
         if sh.get('lantern'):
             lx, ly = sh['lantern']
             glow = Image.new('L', (W, H), 0)
