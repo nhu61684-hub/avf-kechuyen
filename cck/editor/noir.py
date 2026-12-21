@@ -703,6 +703,7 @@ def stamp_layer(text, k):
 
 # ================================================================ nhân vật rối nước chibi
 SKIN = (238, 212, 186)
+CHAR_HOOKS = {}  # plugin (vd hsba) gắn thêm chi tiết: 'body' / 'hands' / 'head'
 LOOKS = {
     'canhsat': dict(body=(70, 96, 78), hat='police', hair=(30, 28, 30), glasses=False),
     'dieutra': dict(body=(70, 96, 78), hat='police', hair=(30, 28, 30), glasses=True),
@@ -815,6 +816,9 @@ def draw_char(who, P, scale=1.0, flip=False, tag=None):
     if who in ('canhsat', 'dieutra'):
         s.rect([neck[0] - 34, neck[1] + 8, neck[0] - 14, neck[1] + 16], (200, 50, 50, 255))
         s.rect([neck[0] + 14, neck[1] + 8, neck[0] + 34, neck[1] + 16], (200, 50, 50, 255))
+    _hook = CHAR_HOOKS.get('body')
+    if _hook:
+        _hook(s, who, L, P, neck=neck, tx0=tx0, sk_top=sk_top)
     # tay
     sh_y = neck[1] + 24
     hands = {}
@@ -847,6 +851,9 @@ def draw_char(who, P, scale=1.0, flip=False, tag=None):
         s.rect([hxr - 10, hyr - 30, hxr + 10, hyr + 6], (30, 32, 36, 255), r=4)
     elif pr == 'stamp':
         s.rect([hxr - 16, hyr, hxr + 16, hyr + 26], (160, 40, 40, 255), r=4)
+    _hook = CHAR_HOOKS.get('hands')
+    if _hook:
+        _hook(s, who, L, P, hands=hands, neck=neck)
     # đầu
     hx_, hy_ = neck[0] + P['hx'], neck[1] - 50 + P['hy']
     R = 54
@@ -865,6 +872,9 @@ def draw_char(who, P, scale=1.0, flip=False, tag=None):
     elif L.get('hat') == 'cap':
         s.d.chord([(hx_ - R - 2) * SS, (hy_ - R - 8) * SS, (hx_ + R + 2) * SS, (hy_ + R * 0.3) * SS], 180, 360, fill=(30, 32, 38, 255))
         s.rect([hx_ - 4, hy_ - 24, hx_ + R + 40, hy_ - 12], (24, 26, 30, 255), r=6)
+    _hook = CHAR_HOOKS.get('head')
+    if _hook:
+        _hook(s, who, L, P, hx=hx_, hy=hy_, R=R)
     # mặt
     ex_ = 20
     ey_ = hy_ + 8
@@ -1560,5 +1570,25 @@ def main():
     print(f'ok {total:.1f} {nfr} frames', flush=True)
 
 
+def _load_plugin():
+    """spec có "plugin": "<đường dẫn .py>" → nạp file đó (vd hsba/editor/hsba.py) để thêm bối cảnh,
+    nhân vật, vật chứng, động tác. Không có plugin thì máy chạy y như cũ."""
+    s = os.environ.get('SPEC_JSON', '')
+    try:
+        raw = open(s, encoding='utf-8').read() if s and os.path.exists(s) else s
+        sp = json.loads(raw) if raw else {}
+        if isinstance(sp, str):
+            sp = json.loads(sp)
+    except Exception:
+        return
+    pl = sp.get('plugin') if isinstance(sp, dict) else None
+    if pl:
+        import importlib.util
+        spec_ = importlib.util.spec_from_file_location('noir_plugin', pl)
+        mod = importlib.util.module_from_spec(spec_)
+        spec_.loader.exec_module(mod)
+
+
 if __name__ == '__main__':
+    _load_plugin()
     main()
