@@ -66,6 +66,9 @@ Dàn ý 120 chương / 8 hồi (1075–1085): Claude Doc https://claude.ai/artif
 | 25 | Dấu lò của thợ rèn | giám định dấu vết công cụ, sắt rèn vs sắt đúc, dây dọi bôi mỡ đo sâu + hải đồ | tmdv-t25 | 15/12 20:00 |
 | 26 | Người đeo chuỗi hạt | thủy triều bắt thuyền mắc cạn, hỏi cung tách riêng, mực ẩn nước chanh | tmdv-t26 | 16/12 12:00 |
 | 27 | Bốn mươi ngày trước thành Ung | vệ sinh doanh trại, xe một bánh, ròng rọc động, tiên phát chế nhân = dùng lương giặc | tmdv-t27 | 16/12 20:00 |
+| 28–37 | (xem Sổ liên tục) | DAN_Y_HOI_1077 | tmdv-t28…t37 | 17–21/12 |
+| 38 | Đêm vượt sông (5:19, nền 3D) | DAN_Y t38 | tmdv-t38 | 22/12 12:00 (+FB Chiến Sử Ký 2) |
+| 39 | Giảng hòa (5:17, nền 3D) | DAN_Y t39 | tmdv-t39 | 22/12 20:00 (+FB Chiến Sử Ký 2) |
 
 ## 4. Sổ liên tục (sau tập 39)
 - Thời gian: cuối tháng 2/1075. Tập 11–12: 3 ngày đếm kho muối ở bến sông Thăng Long; tập 13: hôm sau + đêm cháy + rạng sáng.
