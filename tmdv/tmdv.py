@@ -332,7 +332,13 @@ def bg3d_at(shots, starts, end_at, i, tt):
     return fi, slide
 
 
-def get_bg3d(fi):
+BG3D_2D = {'bo_song': 'lang_song', 'bo_song_ngay': 'lang_song', 'trai_tong': 'lang_song', 'trai_tong_ngay': 'lang_song',
+           'leu_chi_huy': 'kho', 'dien': 'cung'}
+
+
+def get_bg3d(fi, name=''):
+    if not os.path.exists(os.path.join(BG3D, 'f_00000.jpg')):  # soát nháp (DRY): chưa có nền 3D → nền 2D gần giống
+        return get_bg(BG3D_2D.get(name[3:], 'lang_song')).copy()
     while fi > 0 and not os.path.exists(os.path.join(BG3D, f'f_{fi:05d}.jpg')):
         fi -= 1
     if fi not in _B3:
@@ -1194,7 +1200,7 @@ def main():
         is3d = bgn.startswith('3d:')
         if is3d:
             bgt, slide = bg3d_at(shots, starts, end_at, i, tt)
-            im = get_bg3d(bgt)
+            im = get_bg3d(bgt, bgn)
             base3d = im.copy()
         else:
             im = get_bg(bgn).copy()
