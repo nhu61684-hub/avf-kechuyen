@@ -511,3 +511,41 @@ def dien(o):
 
 BUILDERS.update(leu_chi_huy=leu_chi_huy, trai_tong=lambda o: trai_tong(o, True), trai_tong_ngay=lambda o: trai_tong(o, False),
                 dien=dien)
+
+
+# ---------------------------------------------------------------- TMĐV: phố ở kinh thành Thăng Long (ngày / đêm), không người 3D
+def pho_kinh(o, night=False):
+    rnd = random.Random(31)
+    d = 0.45 if night else 1.0
+    def c(r, g, b):
+        return (r * d, g * d, b * d * (1.15 if night else 1.0))
+    box((80, 40, 0.2), (o[0], o[1] + 10, -0.1), c(0.5, 0.42, 0.3), bevel=0)  # đường đất
+    box((80, 3, 0.04), (o[0], o[1] + 0.5, 0.02), c(0.56, 0.48, 0.34), bevel=0)
+    for k in range(-5, 6):  # dãy nhà mái ngói hai tầng thấp phía sau
+        x = o[0] + k * 4.2
+        h = 2.6 + rnd.random() * 0.8
+        box((4.0, 3.2, h), (x, o[1] + 6.5, h / 2), c(0.72, 0.62, 0.46))
+        box((4.4, 2.0, 0.16), (x, o[1] + 5.4, h + 0.4), c(0.5, 0.2, 0.14), bevel=0, rot=(0.6, 0, 0))
+        box((4.4, 2.0, 0.16), (x, o[1] + 7.6, h + 0.4), c(0.5, 0.2, 0.14), bevel=0, rot=(-0.6, 0, 0))
+        box((1.2, 0.06, 1.8), (x, o[1] + 4.88, 0.9), c(0.32, 0.2, 0.12), bevel=0)  # cửa
+        if k % 2 == 0:  # mái hiên + quầy hàng
+            box((3.0, 1.4, 0.06), (x, o[1] + 4.1, 2.0), c(0.82, 0.7, 0.4), bevel=0, rot=(0.2, 0, 0))
+            for sx in (-1, 1):
+                cyl(0.04, 2.0, (x + sx * 1.4, o[1] + 3.5, 1.0), WOOD2)
+            box((2.4, 0.8, 0.7), (x, o[1] + 3.9, 0.35), WOODL)
+            for j in range(3):
+                sphere(0.18, (x - 0.6 + j * 0.6, o[1] + 3.9, 0.85), c(0.9, 0.55, 0.2) if j != 1 else c(0.4, 0.62, 0.25))
+        else:
+            cyl(0.35, 0.6, (x - 1.2, o[1] + 4.3, 0.3), c(0.45, 0.32, 0.22), verts=10)  # chum
+    for k in range(-3, 4):  # đèn lồng đỏ
+        x = o[0] + k * 6 + 2
+        sphere(0.22, (x, o[1] + 4.0, 2.6), (1.0, 0.75, 0.3) if night else (0.85, 0.2, 0.15), scale=(1, 1, 1.3))
+    for k in range(5):  # cây đa, cây xanh xa
+        sphere(3 + rnd.random() * 2, (o[0] - 24 + k * 12, o[1] + 14, 4.5), c(0.22, 0.4, 0.2), scale=(1.3, 1, 0.9))
+    box((90, 1.2, 4.2), (o[0], o[1] + 22, 2.1), c(0.55, 0.42, 0.34))  # tường thành xa
+    for k in range(-6, 7):
+        box((1.0, 1.3, 0.8), (o[0] + k * 6, o[1] + 22, 4.6), c(0.55, 0.42, 0.34))
+    return dict(o=o, bg=(0.05, 0.06, 0.12) if night else (0.66, 0.76, 0.86), night=night, cam=(o[0], o[1] - 8, 2.6), look=(o[0], o[1] + 3, 1.6))
+
+
+BUILDERS.update(pho_kinh=lambda o: pho_kinh(o, False), pho_kinh_dem=lambda o: pho_kinh(o, True))
