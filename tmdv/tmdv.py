@@ -314,7 +314,7 @@ def cam3d_of(shots, i):
 
 def bg3d_night(name):
     nm = name[3:]
-    return nm in ('bo_song', 'trai_tong', 'pho_kinh_dem')
+    return nm in ('bo_song', 'trai_tong', 'pho_kinh_dem', 'ben_dem')
 
 
 def bg3d_at(shots, starts, end_at, i, tt):
@@ -333,7 +333,7 @@ def bg3d_at(shots, starts, end_at, i, tt):
 
 
 BG3D_2D = {'bo_song': 'lang_song', 'bo_song_ngay': 'lang_song', 'trai_tong': 'lang_song', 'trai_tong_ngay': 'lang_song',
-           'leu_chi_huy': 'kho', 'dien': 'cung', 'pho_kinh': 'cung', 'pho_kinh_dem': 'cung'}
+           'leu_chi_huy': 'kho', 'dien': 'cung', 'pho_kinh': 'cung', 'pho_kinh_dem': 'cung', 'ben_dem': 'lang_song'}
 
 
 def get_bg3d(fi, name=''):

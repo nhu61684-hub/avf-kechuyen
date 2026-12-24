@@ -380,7 +380,7 @@ BUILDERS = dict(van_phong=van_phong, bep=bep, kho_hang=kho_hang, hien_sang=lambd
 
 
 # ---------------------------------------------------------------- THIÊN MỆNH ĐẠI VIỆT: bờ nam sông Như Nguyệt
-def bo_song(o, night=True):
+def bo_song(o, night=True, fires=True):
     rnd = random.Random(11)
     box((90, 14, 0.2), (o[0], o[1] + 1, -0.1), (0.5, 0.42, 0.28) if not night else (0.3, 0.26, 0.2), bevel=0)  # bãi cát bờ nam
     box((140, 40, 0.1), (o[0], o[1] + 27, -0.25), (0.16, 0.3, 0.42) if not night else (0.06, 0.12, 0.2), bevel=0)  # mặt sông
@@ -391,7 +391,7 @@ def bo_song(o, night=True):
     for k in range(8):  # núi hai bên
         sphere(10 + rnd.random() * 8, (o[0] - 70 + k * 20, o[1] + 75 + rnd.random() * 10, -4),
                (0.35, 0.42, 0.36) if not night else (0.08, 0.1, 0.14), scale=(1.4, 1, 0.8))
-    if night:
+    if night and fires:
         for k in range(7):  # lửa trại quân Tống bờ bắc
             sphere(0.35, (o[0] - 24 + k * 8 + rnd.random() * 2, o[1] + 47, 0.7), (1.0, 0.6, 0.2))
     for k in range(16):  # rặng tre, lũy đất bờ nam
@@ -414,7 +414,7 @@ def bo_song(o, night=True):
                 look=(o[0], o[1] + 3, 1.6))
 
 
-BUILDERS.update(bo_song=lambda o: bo_song(o, True), bo_song_ngay=lambda o: bo_song(o, False))
+BUILDERS.update(bo_song=lambda o: bo_song(o, True), bo_song_ngay=lambda o: bo_song(o, False), ben_dem=lambda o: bo_song(o, True, False))
 
 
 # ---------------------------------------------------------------- TMĐV: lều chỉ huy (họp quân), trong lều, đèn dầu
