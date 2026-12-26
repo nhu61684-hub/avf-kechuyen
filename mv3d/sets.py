@@ -549,3 +549,61 @@ def pho_kinh(o, night=False):
 
 
 BUILDERS.update(pho_kinh=lambda o: pho_kinh(o, False), pho_kinh_dem=lambda o: pho_kinh(o, True))
+
+
+# ---------------------------------------------------------------- TMĐV: kho gỗ niêm phong (trong kho, kệ, hòm, cửa dán giấy niêm)
+def kho_go(o):
+    rnd = random.Random(41)
+    box((30, 20, 0.2), (o[0], o[1] + 4, -0.1), (0.38, 0.3, 0.2), bevel=0)  # nền
+    for k in range(-6, 7):
+        box((0.04, 20, 0.01), (o[0] + k * 1.0, o[1] + 4, 0.005), (0.3, 0.23, 0.15), bevel=0)
+    box((24, 0.3, 6), (o[0], o[1] + 6.0, 3), (0.48, 0.34, 0.2), bevel=0)  # vách gỗ sau
+    for k in range(-11, 12):
+        box((0.06, 0.05, 5.8), (o[0] + k * 1.0, o[1] + 5.83, 3), (0.36, 0.25, 0.14), bevel=0)
+    for sx in (-1, 1):
+        box((0.3, 14, 6), (o[0] + sx * 9, o[1] + 0, 3), (0.45, 0.32, 0.19), bevel=0)
+    for sx in (-1, 1):  # kệ hai bên
+        for lv in range(3):
+            box((2.6, 0.9, 0.08), (o[0] + sx * 3.6, o[1] + 5.2, 0.7 + lv * 1.2), WOOD2)
+            for j in range(3):
+                c = [(0.6, 0.45, 0.28), (0.5, 0.36, 0.22), (0.7, 0.6, 0.42)][(j + lv) % 3]
+                box((0.6, 0.6, 0.6 + rnd.random() * 0.3), (o[0] + sx * 3.6 - 0.9 + j * 0.9, o[1] + 5.2, 1.05 + lv * 1.2), c)
+        for x in (sx * 2.3, sx * 4.9):
+            cyl(0.06, 3.6, (o[0] + x, o[1] + 5.2, 1.8), WOOD2)
+    for j, x in enumerate((-1.6, 0.0, 1.6)):  # hòm gỗ giữa kho, dán giấy niêm
+        box((1.2, 0.8, 0.7), (o[0] + x, o[1] + 3.2 + (j % 2) * 0.4, 0.35), (0.42, 0.26, 0.14))
+        box((0.1, 0.82, 0.5), (o[0] + x, o[1] + 3.2 + (j % 2) * 0.4, 0.5), (0.92, 0.88, 0.76), bevel=0)
+        box((0.14, 0.02, 0.14), (o[0] + x, o[1] + 2.78 + (j % 2) * 0.4, 0.55), (0.75, 0.12, 0.1), bevel=0)
+    box((2.0, 0.1, 3.4), (o[0], o[1] + 5.8, 1.7), (0.32, 0.2, 0.12))  # cửa sau + giấy niêm chéo
+    box((0.2, 0.04, 2.2), (o[0], o[1] + 5.72, 1.8), (0.92, 0.88, 0.76), bevel=0, rot=(0, 0.5, 0))
+    box((0.2, 0.04, 2.2), (o[0], o[1] + 5.72, 1.8), (0.92, 0.88, 0.76), bevel=0, rot=(0, -0.5, 0))
+    for x in (-2.4, 2.4):  # đèn dầu
+        cyl(0.05, 1.4, (o[0] + x, o[1] + 4.2, 0.7), WOOD2)
+        sphere(0.18, (o[0] + x, o[1] + 4.2, 1.5), (1.0, 0.72, 0.3))
+    box((24, 12, 0.2), (o[0], o[1] + 0.5, 6.0), (0.36, 0.26, 0.16), bevel=0)
+    return dict(o=o, bg=(0.1, 0.08, 0.06), night=False, cam=(o[0], o[1] - 8, 2.6), look=(o[0], o[1] + 2.4, 1.6))
+
+
+# ---------------------------------------------------------------- TMĐV: đê sông (mùa nước lên), không doanh trại
+def de_song(o, night=False):
+    rnd = random.Random(51)
+    d = 0.45 if night else 1.0
+    def c(r, g, b):
+        return (r * d, g * d, b * d * (1.15 if night else 1.0))
+    box((90, 8, 0.2), (o[0], o[1] + 1, -0.1), c(0.44, 0.5, 0.3), bevel=0)  # mặt đê cỏ
+    box((90, 1.6, 0.06), (o[0], o[1] + 0.6, 0.03), c(0.55, 0.46, 0.32), bevel=0)  # lối đi trên đê
+    box((90, 3, 0.2), (o[0], o[1] + 6.0, -0.35), c(0.4, 0.44, 0.26), bevel=0, rot=(0.2, 0, 0))  # mái đê dốc xuống sông
+    box((160, 60, 0.1), (o[0], o[1] + 37, -0.62), c(0.78, 0.58, 0.4), bevel=0)  # nước sông Hồng đỏ phù sa
+    for k in range(50):
+        box((1.4 + rnd.random() * 2.5, 0.1, 0.02), (o[0] - 50 + rnd.random() * 100, o[1] + 10 + rnd.random() * 40, -0.56), c(0.9, 0.74, 0.56), bevel=0)
+    for k in range(12):  # cọc tre gia cố mái đê
+        cyl(0.07, 1.2, (o[0] - 11 + k * 2, o[1] + 4.6, -0.2), WOOD2, rot=(0.3, 0, 0))
+    for k in range(6):  # bao đất
+        box((1.0, 0.6, 0.4), (o[0] - 6 + k * 2.3, o[1] + 3.2, 0.2), c(0.62, 0.55, 0.4))
+    for k in range(8):  # rặng tre, cây xa bờ bên kia
+        sphere(2.5 + rnd.random() * 2, (o[0] - 50 + k * 14, o[1] + 66, 0.4), c(0.22, 0.36, 0.2), scale=(1.4, 1, 0.8))
+    box((3.2, 0.9, 0.3), (o[0] + 4, o[1] + 16, -0.45), WOOD)  # thuyền nhỏ
+    return dict(o=o, bg=(0.05, 0.06, 0.12) if night else (0.62, 0.7, 0.8), night=night, cam=(o[0], o[1] - 8, 2.6), look=(o[0], o[1] + 3, 1.2))
+
+
+BUILDERS.update(kho_go=kho_go, de_song=lambda o: de_song(o, False), de_song_dem=lambda o: de_song(o, True))

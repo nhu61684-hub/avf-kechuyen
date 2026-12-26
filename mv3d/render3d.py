@@ -22,7 +22,7 @@ INSERT_SET = {'may_rang_panel': 'xuong_rang', 'trong_rang': 'xuong_rang', 'kinh_
               'cctv': 'cong_trai', 'cua_so_den': 'hien', 'phieu_kiem_nghiem': 'phong_ho_so', 'hop_dong_xe': 'phong_ho_so',
               'app_taxi': 'phong_ho_so', 'video_call': 'phong_ho_so', 'tui_ca_phe': 'phong_ho_so', 'timeline': 'phong_ho_so'}
 DESK = ('phieu_kiem_nghiem', 'hop_dong_xe', 'app_taxi', 'video_call', 'tui_ca_phe')
-STAGE_Y = {'ben_dem': 0.5, 'pho_kinh': 0.5, 'pho_kinh_dem': 0.5, 'bo_song': 0.5, 'bo_song_ngay': 0.5, 'leu_chi_huy': 0.6, 'trai_tong': 0.3, 'trai_tong_ngay': 0.3, 'dien': 0.8, 'xuong_rang': 0.6, 'xuong_rang_ngay': 0.6, 'phong_an': 2.4, 'cong_trai': 3.0, 'phong_khach2': 1.2, 'doi_cau_dat': 8.0,
+STAGE_Y = {'kho_go': 0.6, 'de_song': 0.5, 'de_song_dem': 0.5, 'ben_dem': 0.5, 'pho_kinh': 0.5, 'pho_kinh_dem': 0.5, 'bo_song': 0.5, 'bo_song_ngay': 0.5, 'leu_chi_huy': 0.6, 'trai_tong': 0.3, 'trai_tong_ngay': 0.3, 'dien': 0.8, 'xuong_rang': 0.6, 'xuong_rang_ngay': 0.6, 'phong_an': 2.4, 'cong_trai': 3.0, 'phong_khach2': 1.2, 'doi_cau_dat': 8.0,
            'hien': 0.8, 'phong_ho_so': 1.5, 'hien_sang': 0.8, 'van_phong': 0.3, 'bep': -0.4, 'kho_hang': -0.3}
 SEATED = {'phong_an'}
 
