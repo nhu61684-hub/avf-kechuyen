@@ -57,7 +57,7 @@ PHUNG = lambda **kw: dict(id='quan', name='THƯ LẠI PHÙNG', **kw)
 TU = lambda **kw: dict(id='ongdo', name='ÔNG TỪ GIỮ ĐỀN', **kw)
 LD = lambda **kw: dict(id='tu', name='NGƯỜI LÁI ĐÒ', **kw)
 
-PH = lambda **kw: dict(id='quan', name='PHONG', **kw)
+PH = lambda **kw: dict(id='tu', name='PHONG', **kw)
 
 S = [
     ("Tôi từ năm 2026 rơi về năm 1075, và đêm nay, trên con đê sông lớn, tôi sẽ gặp người duy nhất ở thế kỷ này hiểu tôi đang nói gì.",
