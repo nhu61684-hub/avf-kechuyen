@@ -106,7 +106,7 @@ S = [
     ("Cô hỏi người coi bến, ông ta bảo mùa này gió ngược, thuyền muối phương nam phải nửa tháng nữa mới về.",
      sh(NA(x=380, pose='dung', expr='gian', talk=True), LINH(760, pose='dung', flip=True), bg='3d:ben_dem'), 'lang'),
     ("Ba điều, đúng hai, sai một.",
-     sh(NA(x=540, pose='ngoi_giay', expr='gian', focus=True), bg='3d:pho_kinh_dem', card=dict(type='table', cols=['ĐIỀU', 'KẾT QUẢ'], rows=[['MƯA GIỜ NGỌ', 'MƯA GIỜ MÙI'], ['THUYỀN MUỐI', 'KHÔNG CÓ'], ['HỔ VỠ BÁT', 'CÓ']], hl=1)), 'lang'),
+     sh(NA(x=540, pose='ngoi_giay', expr='gian', focus=True), bg='3d:pho_kinh_dem', card=dict(type='table', cols=['ĐIỀU', 'ĐÚNG?'], rows=[['MƯA', 'LỆCH GIỜ'], ['THUYỀN', 'SAI'], ['BÁT VỠ', 'ĐÚNG']], hl=1)), 'lang'),
     ("Đêm ấy, cô đặt lá thư lên bàn trước mặt tôi, và hỏi: người viết thư này có biết trước tương lai không?",
      sh(NA(x=380, pose='cam', prop='giay', expr='gian', talk=True), K(x=740, pose='dung', expr='ngac', flip=True), bg='3d:pho_kinh_dem'), 'cang'),
     # CẢNH 3 – ĐỒNG XU
